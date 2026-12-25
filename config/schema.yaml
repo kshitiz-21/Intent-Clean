@@ -1,0 +1,68 @@
+version: 1
+# row_id is an immutable provenance key, including for unresolved business keys.
+record_provenance:
+  key: [row_id]
+  fields: [row_id, source_id, source_row, source_file_hash]
+  immutable: [row_id, source_id, source_row, source_file_hash]
+tables:
+  brands:
+    grain: one brand
+    key: [brand_id]
+    fields: [brand_id, brand_name]
+    protected_fields: [brand_id]
+  venues:
+    grain: one physical site
+    key: [venue_id]
+    fields: [venue_id, address, locality, city, pincode]
+    protected_fields: [venue_id]
+  outlets:
+    grain: one brand at one venue
+    key: [outlet_id]
+    candidate_keys: [[brand_id, venue_id]]
+    fields: [outlet_id, brand_id, venue_id, outlet_name]
+    foreign_keys:
+      brand_id: brands.brand_id
+      venue_id: venues.venue_id
+    protected_fields: [outlet_id, brand_id, venue_id]
+  orders:
+    grain: one order
+    key: [order_key]
+    candidate_keys: [[order_namespace, external_order_id]]
+    key_policy: Determine the namespace from the source and merchant or outlet account as required. Missing stable IDs need evidence before deduplication.
+    fields: [order_key, order_namespace, outlet_id, channel, external_order_id, placed_at, status, currency, gross_amount, discounts, tax, refund_amount, net_sales, delivery_minutes]
+    optional_fields: [net_sales]
+    foreign_keys:
+      outlet_id: outlets.outlet_id
+    protected_fields: [order_key, order_namespace, outlet_id, external_order_id, channel, currency, gross_amount, discounts, tax, refund_amount, net_sales]
+  order_items:
+    grain: one line per order
+    key: [order_key, line_id]
+    fields: [order_key, line_id, item_name, category, quantity, unit_price, line_total]
+    foreign_keys:
+      order_key: orders.order_key
+    protected_fields: [order_key, line_id, quantity, unit_price, line_total]
+  settlements:
+    grain: one payout or one settlement line, as declared by the source
+    key: [row_id]
+    candidate_keys:
+      - fields: [channel, settlement_id]
+        applies_to: payout grain with a source-confirmed unique settlement ID within channel
+      - fields: [channel, settlement_id, settlement_line_id]
+        applies_to: line grain with source-confirmed unique line IDs within the settlement
+    fields: [row_id, channel, settlement_id, settlement_line_id, order_key, commission, fee, payout, settlement_date]
+    optional_fields: [settlement_line_id, order_key]
+    foreign_keys:
+      order_key: orders.order_key
+    protected_fields: [row_id, channel, settlement_id, settlement_line_id, order_key, commission, fee, payout]
+  listings:
+    grain: one observation per outlet, source, and observation date or timestamp
+    key: [outlet_id, source, observed_at]
+    fields: [outlet_id, source, observed_at, rating, rating_scale, rating_count, cuisine, price_basis, price, online_order_available]
+    foreign_keys:
+      outlet_id: outlets.outlet_id
+    protected_fields: [outlet_id, source, observed_at]
+  audit:
+    grain: one change per patch per job
+    key: [job_id, patch_id]
+    fields: [job_id, patch_id, row_id, field, old_value, new_value, worker_id, model_version, confidence, evidence, status]
+    protected_fields: [job_id, patch_id, row_id, field, old_value, new_value, worker_id, model_version, confidence, evidence, status]

@@ -1,0 +1,35 @@
+version: 1
+execution_order: [W1, W2, W4, W6, W5, W8, W3, W7]
+workers:
+  W1:
+    purpose: schema matching
+    status: not_trained
+    artifact: null
+  W2:
+    purpose: format, types, units and dates
+    status: not_trained
+    artifact: null
+  W4:
+    purpose: text and category normalisation
+    status: not_trained
+    artifact: null
+  W6:
+    purpose: outlet entity resolution
+    status: not_trained
+    artifact: null
+  W5:
+    purpose: transaction duplicate detection
+    status: not_trained
+    artifact: null
+  W8:
+    purpose: cross-source conflict ranking
+    status: not_trained
+    artifact: null
+  W3:
+    purpose: permitted numeric estimation
+    status: not_trained
+    artifact: null
+  W7:
+    purpose: anomaly flagging
+    status: not_trained
+    artifact: null

@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: detect-secrets
+        name: Detect staged secrets
+        entry: detect-secrets-hook
+        language: system
+        types: [text]

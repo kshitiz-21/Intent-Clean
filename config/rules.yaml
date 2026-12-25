@@ -1,0 +1,45 @@
+version: 1
+ingestion:
+  read_as_strings: true
+  preserve_raw_columns_and_leading_zeroes: true
+  evaluate_spreadsheet_formulas: false
+  require_grain_confirmation_when_ambiguous: true
+  preserve_unknown_columns: true
+  keep_listing_and_sales_facts_separate: true
+  null_reasons: [unknown, not_applicable, not_yet_rated, redacted, conflict]
+  default_currency_for_confirmed_indian_sources: INR
+  guess_exchange_rates: false
+verification:
+  minimum_quality: 0.95
+  quality_weights:
+    completeness: 0.20
+    validity: 0.20
+    consistency: 0.20
+    uniqueness: 0.15
+    preservation: 0.25
+  hard_gates:
+    - immutable_raw
+    - input_equals_parsed_plus_quarantined
+    - no_unapproved_protected_change
+    - no_cross_grain_or_known_distinct_outlet_merge
+    - accepted_joins_have_valid_foreign_keys
+    - recompute_amounts_when_semantics_are_known
+    - log_exclusions_and_estimates
+    - reconcile_totals_with_correction_and_duplicate_ledger
+  pending_review_is_blocking: true
+  reverify_after_review: true
+  max_iterations: 5
+  max_stagnant_rounds: 2
+  minimum_score_improvement: 0.001
+repair:
+  hard_delete_duplicates: false
+  preserve_order_status_versions: true
+  anomalies_are_flags: true
+  estimated_columns_are_separate: true
+  permitted_estimation_fields: [delivery_minutes]
+  unknown_or_unsupported_conflicts: review
+security:
+  local_only: true
+  trust_local_approved_model_artifacts_only: true
+  reject_macros_and_executables: true
+  escape_spreadsheet_formulas_on_export: true

@@ -1,0 +1,4 @@
+version: 1
+# Activate only aliases whose semantics or taxonomy have been confirmed.
+fields: {}
+categories: {}
