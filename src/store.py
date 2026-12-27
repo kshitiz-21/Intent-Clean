@@ -1,177 +1,119 @@
-"""SQLite schema for local job metadata, review, and provenance."""
+"""Publish immutable, verified-only Parquet and SQLite master versions."""
 
-import sqlite3
+from collections import defaultdict
+from collections.abc import Mapping
 from contextlib import closing
+from hashlib import file_digest
+import json
 from pathlib import Path
+import sqlite3
+from tempfile import TemporaryDirectory
 
-from src.contracts import ALLOWED_TRANSITIONS, WORKER_ORDER, JobState
+import pyarrow as pa
+import pyarrow.parquet as pq
 
-_STATE_VALUES = ", ".join(f"'{state.value}'" for state in JobState)
-_WORKER_VALUES = ", ".join(f"'{worker}'" for worker in WORKER_ORDER)
-_TRANSITION_VALUES = ", ".join(
-    f"('{source.value}', '{target.value}')"
-    for source, targets in ALLOWED_TRANSITIONS.items()
-    for target in sorted(targets)
-)
-
-SCHEMA_SQL = f"""
-BEGIN;
-
-CREATE TABLE IF NOT EXISTS jobs (
-    job_id TEXT PRIMARY KEY,
-    idempotency_key TEXT NOT NULL UNIQUE,
-    state TEXT NOT NULL DEFAULT 'queued' CHECK (state IN ({_STATE_VALUES})),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-) STRICT;
-
-CREATE TABLE IF NOT EXISTS source_files (
-    job_id TEXT NOT NULL REFERENCES jobs ON DELETE CASCADE,
-    source_id TEXT NOT NULL,
-    content_sha256 TEXT NOT NULL,
-    relative_path TEXT NOT NULL,
-    PRIMARY KEY (job_id, source_id)
-) STRICT;
-
-CREATE TABLE IF NOT EXISTS snapshots (
-    job_id TEXT NOT NULL REFERENCES jobs ON DELETE CASCADE,
-    snapshot_id TEXT NOT NULL,
-    kind TEXT NOT NULL CHECK (kind IN ('raw', 'staged', 'verified', 'partial')),
-    content_sha256 TEXT NOT NULL,
-    relative_path TEXT NOT NULL,
-    PRIMARY KEY (job_id, snapshot_id)
-) STRICT;
-
-CREATE TABLE IF NOT EXISTS patch_audit (
-    job_id TEXT NOT NULL,
-    patch_id TEXT NOT NULL,
-    snapshot_id TEXT NOT NULL,
-    row_id TEXT NOT NULL,
-    field TEXT NOT NULL,
-    old_json TEXT NOT NULL CHECK (json_valid(old_json)),
-    proposed_json TEXT NOT NULL CHECK (json_valid(proposed_json)),
-    worker_id TEXT NOT NULL CHECK (worker_id IN ({_WORKER_VALUES})),
-    model_version TEXT NOT NULL,
-    confidence REAL CHECK (confidence BETWEEN 0 AND 1),
-    evidence_json TEXT NOT NULL CHECK (json_valid(evidence_json)),
-    action TEXT NOT NULL,
-    status TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (job_id, patch_id),
-    FOREIGN KEY (job_id, snapshot_id) REFERENCES snapshots ON DELETE CASCADE
-) STRICT;
-
-CREATE TABLE IF NOT EXISTS quality_reports (
-    job_id TEXT NOT NULL,
-    snapshot_id TEXT NOT NULL,
-    iteration INTEGER NOT NULL CHECK (iteration BETWEEN 1 AND 5),
-    report_json TEXT NOT NULL CHECK (json_valid(report_json)),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (job_id, snapshot_id, iteration),
-    FOREIGN KEY (job_id, snapshot_id) REFERENCES snapshots ON DELETE CASCADE
-) STRICT;
-
-CREATE TABLE IF NOT EXISTS review_queue (
-    job_id TEXT NOT NULL REFERENCES jobs ON DELETE CASCADE,
-    review_id TEXT NOT NULL,
-    issue_id TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'pending'
-        CHECK (status IN ('pending', 'approved', 'rejected')),
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (job_id, review_id)
-) STRICT;
-
-CREATE INDEX IF NOT EXISTS pending_reviews ON review_queue (job_id)
-    WHERE status = 'pending';
-
-CREATE TRIGGER IF NOT EXISTS jobs_start_queued
-BEFORE INSERT ON jobs
-WHEN NEW.state <> 'queued'
-BEGIN
-    SELECT RAISE(ABORT, 'new jobs must start queued');
-END;
-
-CREATE TRIGGER IF NOT EXISTS jobs_preserve_pending_on_insert
-BEFORE INSERT ON jobs
-WHEN EXISTS (
-    SELECT 1 FROM jobs AS job
-    JOIN review_queue AS review ON review.job_id = job.job_id
-    WHERE review.status = 'pending'
-      AND (job.job_id = NEW.job_id OR job.idempotency_key = NEW.idempotency_key)
-)
-BEGIN
-    SELECT RAISE(ABORT, 'job has pending human review');
-END;
-
-CREATE TRIGGER IF NOT EXISTS jobs_transition
-BEFORE UPDATE OF state ON jobs
-WHEN NEW.state <> OLD.state
- AND (OLD.state, NEW.state) NOT IN (VALUES {_TRANSITION_VALUES})
-BEGIN
-    SELECT RAISE(ABORT, 'invalid job state transition');
-END;
-
-CREATE TRIGGER IF NOT EXISTS jobs_immutable_identity
-BEFORE UPDATE OF job_id, idempotency_key ON jobs
-WHEN NEW.job_id <> OLD.job_id OR NEW.idempotency_key <> OLD.idempotency_key
-BEGIN
-    SELECT RAISE(ABORT, 'job identity is immutable');
-END;
-
-CREATE TRIGGER IF NOT EXISTS jobs_block_pending_review
-BEFORE UPDATE OF state ON jobs
-WHEN NEW.state IN ('verified', 'committed')
- AND EXISTS (
-    SELECT 1 FROM review_queue WHERE job_id = OLD.job_id AND status = 'pending'
- )
-BEGIN
-    SELECT RAISE(ABORT, 'job has pending human review');
-END;
-
-CREATE TRIGGER IF NOT EXISTS review_start_pending
-BEFORE INSERT ON review_queue
-WHEN NEW.status <> 'pending'
- OR NOT EXISTS (
-    SELECT 1 FROM jobs
-    WHERE job_id = NEW.job_id AND state IN ('running', 'verifying', 'awaiting_review', 'verified')
- )
-BEGIN
-    SELECT RAISE(ABORT, 'new reviews must be pending on an active job');
-END;
-
-CREATE TRIGGER IF NOT EXISTS review_invalidates_verification
-AFTER INSERT ON review_queue
-BEGIN
-    UPDATE jobs SET state = 'verifying' WHERE job_id = NEW.job_id AND state = 'verified';
-END;
-
-CREATE TRIGGER IF NOT EXISTS review_resolution
-BEFORE UPDATE ON review_queue
-WHEN NEW.job_id <> OLD.job_id OR NEW.review_id <> OLD.review_id
- OR NEW.issue_id <> OLD.issue_id OR NEW.created_at <> OLD.created_at
- OR (NEW.status <> OLD.status AND (OLD.status <> 'pending' OR NEW.status = 'pending'))
-BEGIN
-    SELECT RAISE(ABORT, 'review identity is immutable and resolution is final');
-END;
-
-CREATE TRIGGER IF NOT EXISTS review_preserve_pending
-BEFORE DELETE ON review_queue
-WHEN OLD.status = 'pending' AND EXISTS (SELECT 1 FROM jobs WHERE job_id = OLD.job_id)
-BEGIN
-    SELECT RAISE(ABORT, 'resolve pending human review before removing it');
-END;
-
-COMMIT;
-"""
+from src.integrate import CandidateSnapshot
+from src.verify import Intake, Verification, check_raw
 
 
-def connect(path: str | Path) -> sqlite3.Connection:
-    """Open a connection with foreign key enforcement enabled."""
-    connection = sqlite3.connect(path)
-    connection.execute("PRAGMA foreign_keys = ON")
-    return connection
+def table_rows(snapshot: CandidateSnapshot, verification: Verification) -> dict[str, list[dict]]:
+    """Materialize retained records with immutable provenance and shadow fields."""
+
+    tables = defaultdict(list)
+    for key, row in sorted(snapshot.records.items()):
+        if row.source_row is None or verification.row_dispositions.get(key) == "excluded":
+            continue
+        observed = dict(row.values)
+        metadata = {}
+        for field, value in snapshot.annotations.get(key, {}).items():
+            name = field if field not in observed else f"intentclean_{field}"
+            while name in observed or name in metadata:
+                name = f"intentclean_{name}"
+            metadata[name] = value
+        tables[row.table].append({**observed, **metadata, "row_id": key, "source_id": row.source,
+                                  "source_row": row.source_row, "source_file_hash": snapshot.source_hashes.get(row.source, "")})
+    return dict(tables)
 
 
-def initialize(path: str | Path) -> None:
-    """Create the Phase 1 schema without changing existing records."""
-    with closing(connect(path)) as connection:
-        connection.executescript(SCHEMA_SQL)
+def _file_hash(path: Path) -> str:
+    with path.open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest()
+
+
+def publish(root: Path, snapshot: CandidateSnapshot, verification: Verification, intake: Intake) -> Path:
+    """Publish the exact verified snapshot or reject without updating the master."""
+
+    quality = verification.quality
+    if (quality.snapshot != snapshot.id or quality.status != "VERIFIED" or not quality.gates_passed
+            or not verification.committable or not check_raw(intake.raw_hashes).passed):
+        raise ValueError("Master publication requires the verified snapshot and unchanged source files")
+    root.mkdir(parents=True, exist_ok=True)
+    versions = root / "versions"
+    versions.mkdir(exist_ok=True)
+    destination = versions / snapshot.id
+    with closing(sqlite3.connect(root / "master.sqlite")) as database, database:
+        database.execute("PRAGMA foreign_keys = ON")
+        database.executescript("""
+            CREATE TABLE IF NOT EXISTS master_versions (
+                snapshot TEXT PRIMARY KEY, verdict TEXT NOT NULL CHECK(verdict = 'VERIFIED'),
+                score REAL NOT NULL CHECK(score >= 0.95 AND score <= 1),
+                gates_passed INTEGER NOT NULL CHECK(gates_passed = 1),
+                blockers INTEGER NOT NULL CHECK(blockers = 0), manifest TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS master_rows (
+                snapshot TEXT NOT NULL REFERENCES master_versions(snapshot),
+                table_name TEXT NOT NULL, row_id TEXT NOT NULL, payload TEXT NOT NULL,
+                PRIMARY KEY(snapshot, table_name, row_id)
+            );
+            CREATE TRIGGER IF NOT EXISTS immutable_version_update BEFORE UPDATE ON master_versions
+            BEGIN SELECT RAISE(ABORT, 'Master versions are immutable'); END;
+            CREATE TRIGGER IF NOT EXISTS immutable_version_delete BEFORE DELETE ON master_versions
+            BEGIN SELECT RAISE(ABORT, 'Master versions are immutable'); END;
+            CREATE TRIGGER IF NOT EXISTS immutable_row_update BEFORE UPDATE ON master_rows
+            BEGIN SELECT RAISE(ABORT, 'Master rows are immutable'); END;
+            CREATE TRIGGER IF NOT EXISTS immutable_row_delete BEFORE DELETE ON master_rows
+            BEGIN SELECT RAISE(ABORT, 'Master rows are immutable'); END;
+            CREATE TRIGGER IF NOT EXISTS immutable_row_insert BEFORE INSERT ON master_rows
+            WHEN EXISTS (SELECT 1 FROM master_versions WHERE snapshot = NEW.snapshot)
+            BEGIN SELECT RAISE(ABORT, 'Master rows are immutable'); END;
+        """)
+        database.execute("BEGIN IMMEDIATE")
+        database.execute("PRAGMA defer_foreign_keys = ON")
+        existing = database.execute("SELECT manifest FROM master_versions WHERE snapshot = ?", (snapshot.id,)).fetchone()
+        if existing:
+            if not _matches(destination, json.loads(existing[0])):
+                raise ValueError("Stored master Parquet does not match its immutable manifest")
+            return destination
+        records = table_rows(snapshot, verification)
+        with TemporaryDirectory(dir=versions, prefix=".stage-") as temporary:
+            staged = Path(temporary) / snapshot.id
+            staged.mkdir()
+            manifest = {}
+            for name, rows in sorted(records.items()):
+                if name not in {"brands", "venues", "outlets", "orders", "order_items", "settlements", "listings", "audit"}:
+                    raise ValueError(f"Unexpected master table {name}")
+                columns = sorted(set().union(*(row.keys() for row in rows)))
+                parquet = staged / f"{name}.parquet"
+                pq.write_table(pa.Table.from_pydict({field: [row.get(field) for row in rows]
+                                                    for field in columns}), parquet)
+                manifest[parquet.name] = _file_hash(parquet)
+            if not check_raw(intake.raw_hashes).passed:
+                raise ValueError("Source changed during master preparation")
+            if destination.exists():
+                if not _matches(destination, manifest):
+                    raise ValueError("Existing master path contains different data")
+            else:
+                staged.rename(destination)
+            database.executemany("INSERT INTO master_rows VALUES (?, ?, ?, ?)", (
+                (snapshot.id, name, row["row_id"], json.dumps(row, ensure_ascii=False, sort_keys=True))
+                for name, rows in sorted(records.items()) for row in rows
+            ))
+            database.execute("INSERT INTO master_versions VALUES (?, ?, ?, 1, 0, ?)",
+                             (snapshot.id, quality.status, quality.score, json.dumps(manifest, sort_keys=True)))
+    return destination
+
+
+def _matches(directory: Path, manifest: Mapping[str, str]) -> bool:
+    return (directory.is_dir() and {path.name for path in directory.iterdir()} == set(manifest)
+            and all((directory / name).is_file() and _file_hash(directory / name) == digest
+                    for name, digest in manifest.items()))

@@ -1,0 +1,791 @@
+{
+  "adoption": {
+    "reason": "No learned target beat every applicable baseline. Price, Quantity and Item have no matching delivery_duration target in the runtime W3 schema.",
+    "recommend": false,
+    "runtime_changed": false
+  },
+  "artifact_sha256": "ca95bab2b3ccc8b81fbca719ac7a4fe8c5f6710b18ba1add3a903fe0b8c4ccaf",
+  "dataset": {
+    "file": "restaurant_sales_data.csv",
+    "license_as_supplied": "CC BY-SA 4.0",
+    "source": "Kaggle / Ahmed Mohamed",
+    "synthetic": true
+  },
+  "existing_w3_validation": {
+    "artifact_sha256": "8cd9d7c74e6ebea4ddb45692b8c741ba773871fb8e9c31767f123a98b0a7acbc",
+    "experimental_scope": "Price, Quantity and Item only; cannot substitute for delivery duration",
+    "metrics": {
+      "candidate_coverage": 0.7268119068162209,
+      "control_support": 1746,
+      "coverage": 0.8954291788466648,
+      "damage_rate": 0.0,
+      "decision_coverage": 0.7268119068162209,
+      "false_negative": 4587,
+      "false_positive": 3800,
+      "mae_minutes": 11.547061878617006,
+      "normalized_mae": 0.502046168635522,
+      "positive_support": 7526,
+      "proposals": 6739,
+      "repair_f1": 0.41205748335085873,
+      "repair_precision": 0.43611811841519516,
+      "repair_recall": 0.39051288865267075,
+      "support": 9272,
+      "tolerance_minutes": 10.0,
+      "true_positive": 2939
+    },
+    "registry_sha256": "5cb4e641527b1732d5e7fcbd9d339f722f2b8f6b0f80c2a8178a8145930d6fa7",
+    "source_benchmark_sha256": "c2c976d2f01e9dbd12ca04784fbf34367a294a50ba625ce07f64fe5f352f6482",
+    "status": "review_only",
+    "target": "delivery_minutes",
+    "threshold": 20.65714472245185,
+    "validation_partition": "synthetic-scale-pos / 10pct / validation"
+  },
+  "frozen_cases": {
+    "all_transaction_values/Item": {
+      "estimate_field": "item_estimated",
+      "mode": "review_only",
+      "model_enabled": false,
+      "training_support": 9158,
+      "winner": "linear_or_logistic"
+    },
+    "all_transaction_values/Price": {
+      "estimate_field": "price_estimated",
+      "mode": "review_only",
+      "model_enabled": true,
+      "training_support": 9466,
+      "winner": "gradient_boosting"
+    },
+    "all_transaction_values/Quantity": {
+      "estimate_field": "quantity_estimated",
+      "mode": "review_only",
+      "model_enabled": true,
+      "training_support": 9466,
+      "winner": "linear_or_logistic"
+    },
+    "item_only/Item": {
+      "estimate_field": "item_estimated",
+      "mode": "review_only",
+      "model_enabled": false,
+      "training_support": 9158,
+      "winner": "random_forest"
+    },
+    "price_and_item/Item": {
+      "estimate_field": "item_estimated",
+      "mode": "review_only",
+      "model_enabled": false,
+      "training_support": 9158,
+      "winner": "random_forest"
+    },
+    "price_and_item/Price": {
+      "estimate_field": "price_estimated",
+      "mode": "review_only",
+      "model_enabled": true,
+      "training_support": 9466,
+      "winner": "gradient_boosting"
+    },
+    "price_only/Price": {
+      "estimate_field": "price_estimated",
+      "mode": "review_only",
+      "model_enabled": true,
+      "training_support": 9466,
+      "winner": "linear_or_logistic"
+    },
+    "quantity_only/Quantity": {
+      "estimate_field": "quantity_estimated",
+      "mode": "review_only",
+      "model_enabled": true,
+      "training_support": 9466,
+      "winner": "random_forest"
+    }
+  },
+  "profile": {
+    "arithmetic": {
+      "complete": 16658,
+      "exact": 16658,
+      "invalid": 0,
+      "mismatch": 0
+    },
+    "columns": [
+      "Order ID",
+      "Customer ID",
+      "Category",
+      "Item",
+      "Price",
+      "Quantity",
+      "Order Total",
+      "Order Date",
+      "Payment Method"
+    ],
+    "duplicate_order_ids": 0,
+    "duplicate_rows": 0,
+    "missing": {
+      "Category": 0,
+      "Customer ID": 0,
+      "Item": 1758,
+      "Order Date": 0,
+      "Order ID": 0,
+      "Order Total": 430,
+      "Payment Method": 1082,
+      "Price": 876,
+      "Quantity": 430
+    },
+    "natural_masks": {
+      "Item": 882,
+      "Price + Item": 446,
+      "Price + Quantity + Item + Order Total": 430,
+      "complete": 15776
+    },
+    "rows": 17534,
+    "source_sha256": "6cd96d096a68d0485b67eca4803f2b089c4adde69e15fcae0ceed39f527518fd"
+  },
+  "protocol_sha256": "57dca159f1b055d77fd7a108ab4b5164b8189cc329a12a10f99b88b193cf4ca8",
+  "registry_sha256": "5cb4e641527b1732d5e7fcbd9d339f722f2b8f6b0f80c2a8178a8145930d6fa7",
+  "row_counts": {
+    "test": 3507,
+    "train": 10520,
+    "validation": 3507
+  },
+  "seed": 20260420,
+  "split_sha256": "4b6b7b63e519597be5ab480f06062a68f8cd8900b543bf25cc42d19d70f5ed4b",
+  "test": {
+    "all_transaction_values/Item": {
+      "exact_arithmetic": {
+        "abstentions": 3018,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3018
+      },
+      "item_price_lookup": {
+        "abstentions": 3018,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3018
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "accuracy": 0.05931080185553347,
+        "coverage": 1.0,
+        "predictions": 3018,
+        "support": 3018
+      },
+      "selected_model": {
+        "abstentions": 3018,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3018
+      }
+    },
+    "all_transaction_values/Price": {
+      "exact_arithmetic": {
+        "abstentions": 3137,
+        "coverage": 0.0,
+        "mae": null,
+        "predictions": 0,
+        "support": 3137
+      },
+      "item_price_lookup": {
+        "abstentions": 3137,
+        "coverage": 0.0,
+        "mae": null,
+        "predictions": 0,
+        "support": 3137
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.1248007650621612,
+        "predictions": 3137,
+        "support": 3137
+      },
+      "selected_model": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2316608224418235,
+        "predictions": 3137,
+        "support": 3137
+      }
+    },
+    "all_transaction_values/Quantity": {
+      "exact_arithmetic": {
+        "abstentions": 3137,
+        "coverage": 0.0,
+        "mae": null,
+        "predictions": 0,
+        "support": 3137
+      },
+      "item_price_lookup": {
+        "abstentions": 3137,
+        "coverage": 0.0,
+        "mae": null,
+        "predictions": 0,
+        "support": 3137
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.1832961428116033,
+        "predictions": 3137,
+        "support": 3137
+      },
+      "selected_model": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.1832961428116033,
+        "predictions": 3137,
+        "support": 3137
+      }
+    },
+    "item_only/Item": {
+      "exact_arithmetic": {
+        "abstentions": 3018,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3018
+      },
+      "item_price_lookup": {
+        "abstentions": 3018,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3018
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "accuracy": 0.05931080185553347,
+        "coverage": 1.0,
+        "predictions": 3018,
+        "support": 3018
+      },
+      "selected_model": {
+        "abstentions": 3018,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3018
+      }
+    },
+    "price_and_item/Item": {
+      "exact_arithmetic": {
+        "abstentions": 3018,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3018
+      },
+      "item_price_lookup": {
+        "abstentions": 3018,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3018
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "accuracy": 0.05931080185553347,
+        "coverage": 1.0,
+        "predictions": 3018,
+        "support": 3018
+      },
+      "selected_model": {
+        "abstentions": 3018,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3018
+      }
+    },
+    "price_and_item/Price": {
+      "exact_arithmetic": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 0.0,
+        "predictions": 3137,
+        "support": 3137
+      },
+      "item_price_lookup": {
+        "abstentions": 3137,
+        "coverage": 0.0,
+        "mae": null,
+        "predictions": 0,
+        "support": 3137
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.1248007650621612,
+        "predictions": 3137,
+        "support": 3137
+      },
+      "selected_model": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2304909148868344,
+        "predictions": 3137,
+        "support": 3137
+      }
+    },
+    "price_only/Price": {
+      "exact_arithmetic": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 0.0,
+        "predictions": 3137,
+        "support": 3137
+      },
+      "item_price_lookup": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 0.0,
+        "predictions": 3137,
+        "support": 3137
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.1248007650621612,
+        "predictions": 3137,
+        "support": 3137
+      },
+      "selected_model": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 0.0022027414727446553,
+        "predictions": 3137,
+        "support": 3137
+      }
+    },
+    "quantity_only/Quantity": {
+      "exact_arithmetic": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 0.0,
+        "predictions": 3137,
+        "support": 3137
+      },
+      "item_price_lookup": {
+        "abstentions": 3137,
+        "coverage": 0.0,
+        "mae": null,
+        "predictions": 0,
+        "support": 3137
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.1832961428116033,
+        "predictions": 3137,
+        "support": 3137
+      },
+      "selected_model": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.1832961428116033,
+        "predictions": 3137,
+        "support": 3137
+      }
+    }
+  },
+  "validation": {
+    "all_transaction_values/Item": {
+      "exact_arithmetic": {
+        "abstentions": 3076,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3076
+      },
+      "gradient_boosting": {
+        "abstentions": 0,
+        "accuracy": 0.052990897269180756,
+        "coverage": 1.0,
+        "evidence": {
+          "gain_over_mode": -0.0055266579973992196,
+          "p_value": 0.8551680450126405,
+          "supported": false
+        },
+        "predictions": 3076,
+        "support": 3076
+      },
+      "item_price_lookup": {
+        "abstentions": 3076,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3076
+      },
+      "linear_or_logistic": {
+        "abstentions": 0,
+        "accuracy": 0.06014304291287386,
+        "coverage": 1.0,
+        "evidence": {
+          "gain_over_mode": 0.001625487646293888,
+          "p_value": 0.4063773437563583,
+          "supported": false
+        },
+        "predictions": 3076,
+        "support": 3076
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "accuracy": 0.05851755526657997,
+        "coverage": 1.0,
+        "predictions": 3076,
+        "support": 3076
+      },
+      "random_forest": {
+        "abstentions": 0,
+        "accuracy": 0.055591677503250975,
+        "coverage": 1.0,
+        "evidence": {
+          "gain_over_mode": -0.002925877763328999,
+          "p_value": 0.7319961795202505,
+          "supported": false
+        },
+        "predictions": 3076,
+        "support": 3076
+      }
+    },
+    "all_transaction_values/Price": {
+      "exact_arithmetic": {
+        "abstentions": 3173,
+        "coverage": 0.0,
+        "mae": null,
+        "predictions": 0,
+        "support": 3173
+      },
+      "gradient_boosting": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.243599117554365,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "item_price_lookup": {
+        "abstentions": 3173,
+        "coverage": 0.0,
+        "mae": null,
+        "predictions": 0,
+        "support": 3173
+      },
+      "linear_or_logistic": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.244289316104633,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.1523794516230697,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "random_forest": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2487834856602584,
+        "predictions": 3173,
+        "support": 3173
+      }
+    },
+    "all_transaction_values/Quantity": {
+      "exact_arithmetic": {
+        "abstentions": 3173,
+        "coverage": 0.0,
+        "mae": null,
+        "predictions": 0,
+        "support": 3173
+      },
+      "gradient_boosting": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2319571383548693,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "item_price_lookup": {
+        "abstentions": 3173,
+        "coverage": 0.0,
+        "mae": null,
+        "predictions": 0,
+        "support": 3173
+      },
+      "linear_or_logistic": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2313268200441223,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2313268200441223,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "random_forest": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2319571383548693,
+        "predictions": 3173,
+        "support": 3173
+      }
+    },
+    "item_only/Item": {
+      "exact_arithmetic": {
+        "abstentions": 3076,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3076
+      },
+      "gradient_boosting": {
+        "abstentions": 0,
+        "accuracy": 0.04908972691807542,
+        "coverage": 1.0,
+        "evidence": {
+          "gain_over_mode": -0.00942782834850455,
+          "p_value": 0.9612839553061754,
+          "supported": false
+        },
+        "predictions": 3076,
+        "support": 3076
+      },
+      "item_price_lookup": {
+        "abstentions": 3076,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3076
+      },
+      "linear_or_logistic": {
+        "abstentions": 0,
+        "accuracy": 0.06046814044213264,
+        "coverage": 1.0,
+        "evidence": {
+          "gain_over_mode": 0.0019505851755526658,
+          "p_value": 0.3845575451279653,
+          "supported": false
+        },
+        "predictions": 3076,
+        "support": 3076
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "accuracy": 0.05851755526657997,
+        "coverage": 1.0,
+        "predictions": 3076,
+        "support": 3076
+      },
+      "random_forest": {
+        "abstentions": 0,
+        "accuracy": 0.06274382314694409,
+        "coverage": 1.0,
+        "evidence": {
+          "gain_over_mode": 0.0042262678803641094,
+          "p_value": 0.23138867448623843,
+          "supported": false
+        },
+        "predictions": 3076,
+        "support": 3076
+      }
+    },
+    "price_and_item/Item": {
+      "exact_arithmetic": {
+        "abstentions": 3076,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3076
+      },
+      "gradient_boosting": {
+        "abstentions": 0,
+        "accuracy": 0.04908972691807542,
+        "coverage": 1.0,
+        "evidence": {
+          "gain_over_mode": -0.00942782834850455,
+          "p_value": 0.9612839553061754,
+          "supported": false
+        },
+        "predictions": 3076,
+        "support": 3076
+      },
+      "item_price_lookup": {
+        "abstentions": 3076,
+        "accuracy": null,
+        "coverage": 0.0,
+        "predictions": 0,
+        "support": 3076
+      },
+      "linear_or_logistic": {
+        "abstentions": 0,
+        "accuracy": 0.06046814044213264,
+        "coverage": 1.0,
+        "evidence": {
+          "gain_over_mode": 0.0019505851755526658,
+          "p_value": 0.3845575451279653,
+          "supported": false
+        },
+        "predictions": 3076,
+        "support": 3076
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "accuracy": 0.05851755526657997,
+        "coverage": 1.0,
+        "predictions": 3076,
+        "support": 3076
+      },
+      "random_forest": {
+        "abstentions": 0,
+        "accuracy": 0.06274382314694409,
+        "coverage": 1.0,
+        "evidence": {
+          "gain_over_mode": 0.0042262678803641094,
+          "p_value": 0.23138867448623843,
+          "supported": false
+        },
+        "predictions": 3076,
+        "support": 3076
+      }
+    },
+    "price_and_item/Price": {
+      "exact_arithmetic": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 0.0,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "gradient_boosting": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2424550898203592,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "item_price_lookup": {
+        "abstentions": 3173,
+        "coverage": 0.0,
+        "mae": null,
+        "predictions": 0,
+        "support": 3173
+      },
+      "linear_or_logistic": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2446359911755436,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.1523794516230697,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "random_forest": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2507437756066815,
+        "predictions": 3173,
+        "support": 3173
+      }
+    },
+    "price_only/Price": {
+      "exact_arithmetic": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 0.0,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "gradient_boosting": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 0.022303813425779844,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "item_price_lookup": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 0.0,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "linear_or_logistic": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 0.002202962496060514,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.1523794516230697,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "random_forest": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 0.1512637882130475,
+        "predictions": 3173,
+        "support": 3173
+      }
+    },
+    "quantity_only/Quantity": {
+      "exact_arithmetic": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 0.0,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "gradient_boosting": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2319571383548693,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "item_price_lookup": {
+        "abstentions": 3173,
+        "coverage": 0.0,
+        "mae": null,
+        "predictions": 0,
+        "support": 3173
+      },
+      "linear_or_logistic": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2313268200441223,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "median_or_mode": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2313268200441223,
+        "predictions": 3173,
+        "support": 3173
+      },
+      "random_forest": {
+        "abstentions": 0,
+        "coverage": 1.0,
+        "mae": 1.2313268200441223,
+        "predictions": 3173,
+        "support": 3173
+      }
+    }
+  }
+}

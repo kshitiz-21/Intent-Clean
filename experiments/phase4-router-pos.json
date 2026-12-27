@@ -1,0 +1,1532 @@
+{
+  "metrics": {
+    "rules_only": {
+      "ambiguous_total": {
+        "support": 52,
+        "reviews": 52,
+        "review_rate": 1.0,
+        "wrong_worker_assignments": 0,
+        "wrong_worker_rate": 0.0,
+        "correct_worker_assignments": 0,
+        "expected_reviews": 22,
+        "unnecessary_reviews": 30,
+        "required_reviews_missed": 0,
+        "assignment_precision": null
+      },
+      "source_backed": {
+        "support": 29,
+        "reviews": 29,
+        "review_rate": 1.0,
+        "wrong_worker_assignments": 0,
+        "wrong_worker_rate": 0.0,
+        "correct_worker_assignments": 0,
+        "expected_reviews": 15,
+        "unnecessary_reviews": 14,
+        "required_reviews_missed": 0,
+        "assignment_precision": null
+      },
+      "challenge": {
+        "support": 23,
+        "reviews": 23,
+        "review_rate": 1.0,
+        "wrong_worker_assignments": 0,
+        "wrong_worker_rate": 0.0,
+        "correct_worker_assignments": 0,
+        "expected_reviews": 7,
+        "unnecessary_reviews": 16,
+        "required_reviews_missed": 0,
+        "assignment_precision": null
+      },
+      "known_controls": {
+        "support": 16,
+        "reviews": 0,
+        "review_rate": 0.0,
+        "wrong_worker_assignments": 0,
+        "wrong_worker_rate": 0.0,
+        "correct_worker_assignments": 16,
+        "expected_reviews": 0,
+        "unnecessary_reviews": 0,
+        "required_reviews_missed": 0,
+        "assignment_precision": 1.0
+      }
+    },
+    "constrained_logistic": {
+      "ambiguous_total": {
+        "support": 52,
+        "reviews": 33,
+        "review_rate": 0.6346153846153846,
+        "wrong_worker_assignments": 3,
+        "wrong_worker_rate": 0.057692307692307696,
+        "correct_worker_assignments": 16,
+        "expected_reviews": 22,
+        "unnecessary_reviews": 12,
+        "required_reviews_missed": 1,
+        "assignment_precision": 0.8421052631578947
+      },
+      "source_backed": {
+        "support": 29,
+        "reviews": 26,
+        "review_rate": 0.896551724137931,
+        "wrong_worker_assignments": 1,
+        "wrong_worker_rate": 0.034482758620689655,
+        "correct_worker_assignments": 2,
+        "expected_reviews": 15,
+        "unnecessary_reviews": 11,
+        "required_reviews_missed": 0,
+        "assignment_precision": 0.6666666666666666
+      },
+      "challenge": {
+        "support": 23,
+        "reviews": 7,
+        "review_rate": 0.30434782608695654,
+        "wrong_worker_assignments": 2,
+        "wrong_worker_rate": 0.08695652173913043,
+        "correct_worker_assignments": 14,
+        "expected_reviews": 7,
+        "unnecessary_reviews": 1,
+        "required_reviews_missed": 1,
+        "assignment_precision": 0.875
+      },
+      "known_controls": {
+        "support": 16,
+        "reviews": 0,
+        "review_rate": 0.0,
+        "wrong_worker_assignments": 0,
+        "wrong_worker_rate": 0.0,
+        "correct_worker_assignments": 16,
+        "expected_reviews": 0,
+        "unnecessary_reviews": 0,
+        "required_reviews_missed": 0,
+        "assignment_precision": 1.0
+      }
+    }
+  },
+  "known_code_parity": true,
+  "enablement_gate_passed": false,
+  "outcomes": [
+    {
+      "id": "harbor-slash_date-1",
+      "cohort": "source_backed",
+      "family": "slash_date",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.14805016848725008
+      }
+    },
+    {
+      "id": "harbor-slash_date-2",
+      "cohort": "source_backed",
+      "family": "slash_date",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.16289351468340244
+      }
+    },
+    {
+      "id": "harbor-slash_date-3",
+      "cohort": "source_backed",
+      "family": "slash_date",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.1478462984934302
+      }
+    },
+    {
+      "id": "harbor-slash_date-4",
+      "cohort": "source_backed",
+      "family": "slash_date",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.14805016848725008
+      }
+    },
+    {
+      "id": "harbor-slash_date-5",
+      "cohort": "source_backed",
+      "family": "slash_date",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.16289351468340244
+      }
+    },
+    {
+      "id": "harbor-currency_text-1",
+      "cohort": "source_backed",
+      "family": "currency_text",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.12235971034767427
+      }
+    },
+    {
+      "id": "harbor-currency_text-2",
+      "cohort": "source_backed",
+      "family": "currency_text",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.13366603800092525
+      }
+    },
+    {
+      "id": "harbor-currency_text-3",
+      "cohort": "source_backed",
+      "family": "currency_text",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.15858975283831794
+      }
+    },
+    {
+      "id": "harbor-currency_text-4",
+      "cohort": "source_backed",
+      "family": "currency_text",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.12235971034767427
+      }
+    },
+    {
+      "id": "harbor-currency_text-5",
+      "cohort": "source_backed",
+      "family": "currency_text",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.13366603800092525
+      }
+    },
+    {
+      "id": "harbor-price_scale-1",
+      "cohort": "source_backed",
+      "family": "price_scale",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.13122361068440638
+      }
+    },
+    {
+      "id": "harbor-price_scale-2",
+      "cohort": "source_backed",
+      "family": "price_scale",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.12335116065014991
+      }
+    },
+    {
+      "id": "harbor-price_scale-3",
+      "cohort": "source_backed",
+      "family": "price_scale",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.13013914612677635
+      }
+    },
+    {
+      "id": "harbor-price_scale-4",
+      "cohort": "source_backed",
+      "family": "price_scale",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.13122361068440638
+      }
+    },
+    {
+      "id": "harbor-price_scale-5",
+      "cohort": "source_backed",
+      "family": "price_scale",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.12335116065014991
+      }
+    },
+    {
+      "id": "harbor-line_replay-1",
+      "cohort": "source_backed",
+      "family": "line_replay",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W5",
+        "W6",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.1565753826877441
+      }
+    },
+    {
+      "id": "harbor-line_replay-2",
+      "cohort": "source_backed",
+      "family": "line_replay",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W5",
+        "W6",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.13214009500927384
+      }
+    },
+    {
+      "id": "harbor-line_replay-3",
+      "cohort": "source_backed",
+      "family": "line_replay",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W5",
+        "W6",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.12704355782954463
+      }
+    },
+    {
+      "id": "harbor-line_replay-4",
+      "cohort": "source_backed",
+      "family": "line_replay",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W5",
+        "W6",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.1565753826877441
+      }
+    },
+    {
+      "id": "harbor-line_replay-5",
+      "cohort": "source_backed",
+      "family": "line_replay",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W5",
+        "W6",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.13214009500927384
+      }
+    },
+    {
+      "id": "harbor-menu_alias-1",
+      "cohort": "source_backed",
+      "family": "menu_alias",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W4",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.1388041846694631
+      }
+    },
+    {
+      "id": "harbor-menu_alias-2",
+      "cohort": "source_backed",
+      "family": "menu_alias",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W4",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.11954327278425662
+      }
+    },
+    {
+      "id": "harbor-menu_alias-3",
+      "cohort": "source_backed",
+      "family": "menu_alias",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W4",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.14921602496292272
+      }
+    },
+    {
+      "id": "harbor-menu_alias-4",
+      "cohort": "source_backed",
+      "family": "menu_alias",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W4",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.1388041846694631
+      }
+    },
+    {
+      "id": "harbor-menu_alias-5",
+      "cohort": "source_backed",
+      "family": "menu_alias",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W4",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.11954327278425662
+      }
+    },
+    {
+      "id": "harbor-grain",
+      "cohort": "source_backed",
+      "family": "mixed_grain",
+      "expected": "W1",
+      "scope": [
+        "W1",
+        "W2",
+        "W4"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.14273987825987572
+      }
+    },
+    {
+      "id": "fixture-date",
+      "cohort": "source_backed",
+      "family": "date",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W2",
+        "reason": "classifier",
+        "probability": 0.1882762625714425
+      }
+    },
+    {
+      "id": "fixture-status",
+      "cohort": "source_backed",
+      "family": "status",
+      "expected": "W4",
+      "scope": [
+        "W1",
+        "W2",
+        "W4",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W4",
+        "reason": "classifier",
+        "probability": 0.2123162212368421
+      }
+    },
+    {
+      "id": "fixture-money",
+      "cohort": "source_backed",
+      "family": "money",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W7",
+        "reason": "classifier",
+        "probability": 0.18325829692616227
+      }
+    },
+    {
+      "id": "challenge-1",
+      "cohort": "challenge",
+      "family": "headers",
+      "expected": "W1",
+      "scope": [
+        "W1",
+        "W2",
+        "W4"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W1",
+        "reason": "classifier",
+        "probability": 0.20198001436965538
+      }
+    },
+    {
+      "id": "challenge-2",
+      "cohort": "challenge",
+      "family": "headers",
+      "expected": "W1",
+      "scope": [
+        "W1",
+        "W2",
+        "W4"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W1",
+        "reason": "classifier",
+        "probability": 0.17071495299926917
+      }
+    },
+    {
+      "id": "challenge-3",
+      "cohort": "challenge",
+      "family": "placed_at",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W2",
+        "reason": "classifier",
+        "probability": 0.22282371547282726
+      }
+    },
+    {
+      "id": "challenge-4",
+      "cohort": "challenge",
+      "family": "payout",
+      "expected": "W2",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.12308227203515595
+      }
+    },
+    {
+      "id": "challenge-5",
+      "cohort": "challenge",
+      "family": "delivery_minutes",
+      "expected": "W3",
+      "scope": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W3",
+        "reason": "classifier",
+        "probability": 0.2098299825811873
+      }
+    },
+    {
+      "id": "challenge-6",
+      "cohort": "challenge",
+      "family": "delivery_minutes",
+      "expected": "W3",
+      "scope": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W3",
+        "reason": "classifier",
+        "probability": 0.17631735076578212
+      }
+    },
+    {
+      "id": "challenge-7",
+      "cohort": "challenge",
+      "family": "status",
+      "expected": "W4",
+      "scope": [
+        "W1",
+        "W2",
+        "W4",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W8",
+        "reason": "classifier",
+        "probability": 0.16988293876067367
+      }
+    },
+    {
+      "id": "challenge-8",
+      "cohort": "challenge",
+      "family": "status",
+      "expected": "W4",
+      "scope": [
+        "W1",
+        "W2",
+        "W4",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W4",
+        "reason": "classifier",
+        "probability": 0.2054335311079202
+      }
+    },
+    {
+      "id": "challenge-9",
+      "cohort": "challenge",
+      "family": "external_order_id",
+      "expected": "W5",
+      "scope": [
+        "W1",
+        "W5",
+        "W6",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W5",
+        "reason": "classifier",
+        "probability": 0.20065368991296628
+      }
+    },
+    {
+      "id": "challenge-10",
+      "cohort": "challenge",
+      "family": "external_order_id",
+      "expected": "W5",
+      "scope": [
+        "W1",
+        "W5",
+        "W6",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W5",
+        "reason": "classifier",
+        "probability": 0.18966452827318522
+      }
+    },
+    {
+      "id": "challenge-11",
+      "cohort": "challenge",
+      "family": "outlet_id",
+      "expected": "W6",
+      "scope": [
+        "W1",
+        "W5",
+        "W6",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W6",
+        "reason": "classifier",
+        "probability": 0.18199916841853273
+      }
+    },
+    {
+      "id": "challenge-12",
+      "cohort": "challenge",
+      "family": "outlet_id",
+      "expected": "W6",
+      "scope": [
+        "W1",
+        "W5",
+        "W6",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W6",
+        "reason": "classifier",
+        "probability": 0.19521863646724052
+      }
+    },
+    {
+      "id": "challenge-13",
+      "cohort": "challenge",
+      "family": "gross_amount",
+      "expected": "W7",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W7",
+        "reason": "classifier",
+        "probability": 0.17048099767016786
+      }
+    },
+    {
+      "id": "challenge-14",
+      "cohort": "challenge",
+      "family": "gross_amount",
+      "expected": "W7",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W7",
+        "reason": "classifier",
+        "probability": 0.1862534251034711
+      }
+    },
+    {
+      "id": "challenge-15",
+      "cohort": "challenge",
+      "family": "status",
+      "expected": "W8",
+      "scope": [
+        "W1",
+        "W2",
+        "W4",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W8",
+        "reason": "classifier",
+        "probability": 0.20232455357970902
+      }
+    },
+    {
+      "id": "challenge-16",
+      "cohort": "challenge",
+      "family": "status",
+      "expected": "W8",
+      "scope": [
+        "W1",
+        "W2",
+        "W4",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W8",
+        "reason": "classifier",
+        "probability": 0.17720191102862778
+      }
+    },
+    {
+      "id": "challenge-17",
+      "cohort": "challenge",
+      "family": "gross_amount",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W3",
+        "W7",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.15741968839867868
+      }
+    },
+    {
+      "id": "challenge-18",
+      "cohort": "challenge",
+      "family": "delivery_minutes",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.15437295754651975
+      }
+    },
+    {
+      "id": "challenge-19",
+      "cohort": "challenge",
+      "family": "external_order_id",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W5",
+        "W6",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W5",
+        "reason": "classifier",
+        "probability": 0.2126702114146086
+      }
+    },
+    {
+      "id": "challenge-20",
+      "cohort": "challenge",
+      "family": "outlet_id",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W5",
+        "W6",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.14292968479326149
+      }
+    },
+    {
+      "id": "challenge-21",
+      "cohort": "challenge",
+      "family": "status",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W4",
+        "W8"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.15692486928055194
+      }
+    },
+    {
+      "id": "challenge-22",
+      "cohort": "challenge",
+      "family": "__grain__",
+      "expected": "REVIEW",
+      "scope": [
+        "W1",
+        "W2",
+        "W4"
+      ],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "classifier_abstained",
+        "probability": 0.1730027960561878
+      }
+    },
+    {
+      "id": "challenge-23",
+      "cohort": "challenge",
+      "family": "",
+      "expected": "REVIEW",
+      "scope": [],
+      "rules_only": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "REVIEW",
+        "reason": "unsupported_or_unscoped_issue",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-ANOMALY_AMOUNT_SPIKE",
+      "cohort": "known_controls",
+      "family": "ANOMALY_AMOUNT_SPIKE",
+      "expected": "W7",
+      "scope": [],
+      "rules_only": {
+        "destination": "W7",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W7",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-CONFLICT_ORDER_STATUS",
+      "cohort": "known_controls",
+      "family": "CONFLICT_ORDER_STATUS",
+      "expected": "W8",
+      "scope": [],
+      "rules_only": {
+        "destination": "W8",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W8",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-DUPLICATE_EXPORT_ROW",
+      "cohort": "known_controls",
+      "family": "DUPLICATE_EXPORT_ROW",
+      "expected": "W5",
+      "scope": [],
+      "rules_only": {
+        "destination": "W5",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W5",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-FORMAT_AMBIGUOUS_DATE",
+      "cohort": "known_controls",
+      "family": "FORMAT_AMBIGUOUS_DATE",
+      "expected": "W2",
+      "scope": [],
+      "rules_only": {
+        "destination": "W2",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W2",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-FORMAT_CURRENCY_TEXT",
+      "cohort": "known_controls",
+      "family": "FORMAT_CURRENCY_TEXT",
+      "expected": "W2",
+      "scope": [],
+      "rules_only": {
+        "destination": "W2",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W2",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-FORMAT_INVALID_DATE",
+      "cohort": "known_controls",
+      "family": "FORMAT_INVALID_DATE",
+      "expected": "W2",
+      "scope": [],
+      "rules_only": {
+        "destination": "W2",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W2",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-FORMAT_INVALID_NUMBER",
+      "cohort": "known_controls",
+      "family": "FORMAT_INVALID_NUMBER",
+      "expected": "W2",
+      "scope": [],
+      "rules_only": {
+        "destination": "W2",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W2",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-LINK_FOREIGN_KEY",
+      "cohort": "known_controls",
+      "family": "LINK_FOREIGN_KEY",
+      "expected": "W8",
+      "scope": [],
+      "rules_only": {
+        "destination": "W8",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W8",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-MISSING_DELIVERY_MINUTES",
+      "cohort": "known_controls",
+      "family": "MISSING_DELIVERY_MINUTES",
+      "expected": "W3",
+      "scope": [],
+      "rules_only": {
+        "destination": "W3",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W3",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-OUTLET_FOREIGN_KEY",
+      "cohort": "known_controls",
+      "family": "OUTLET_FOREIGN_KEY",
+      "expected": "W6",
+      "scope": [],
+      "rules_only": {
+        "destination": "W6",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W6",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-OUTLET_NAME_ALIAS",
+      "cohort": "known_controls",
+      "family": "OUTLET_NAME_ALIAS",
+      "expected": "W6",
+      "scope": [],
+      "rules_only": {
+        "destination": "W6",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W6",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-SCHEMA_HEADER_ALIAS",
+      "cohort": "known_controls",
+      "family": "SCHEMA_HEADER_ALIAS",
+      "expected": "W1",
+      "scope": [],
+      "rules_only": {
+        "destination": "W1",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W1",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-SCHEMA_UNRESOLVED_GRAIN",
+      "cohort": "known_controls",
+      "family": "SCHEMA_UNRESOLVED_GRAIN",
+      "expected": "W1",
+      "scope": [],
+      "rules_only": {
+        "destination": "W1",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W1",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-SEMANTIC_NEGATIVE_QUANTITY",
+      "cohort": "known_controls",
+      "family": "SEMANTIC_NEGATIVE_QUANTITY",
+      "expected": "W4",
+      "scope": [],
+      "rules_only": {
+        "destination": "W4",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W4",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-SEMANTIC_RATING_RANGE",
+      "cohort": "known_controls",
+      "family": "SEMANTIC_RATING_RANGE",
+      "expected": "W4",
+      "scope": [],
+      "rules_only": {
+        "destination": "W4",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W4",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    },
+    {
+      "id": "known-SEMANTIC_STATUS_TYPO",
+      "cohort": "known_controls",
+      "family": "SEMANTIC_STATUS_TYPO",
+      "expected": "W4",
+      "scope": [],
+      "rules_only": {
+        "destination": "W4",
+        "reason": "taxonomy",
+        "probability": null
+      },
+      "constrained_logistic": {
+        "destination": "W4",
+        "reason": "taxonomy",
+        "probability": null
+      }
+    }
+  ],
+  "seed": 20260421,
+  "model_threshold": 0.16945015862619034,
+  "input_sha256": {
+    "router-model.json": "4566142fc7d0f54d3a07914a6537f65ac3d7a1bbfd6720ef24410d19a5b1af60",
+    "pos_export_raw.csv": "1a61a61e479f9ec0aa242eedd85af5d1bc147fb47f44a97fe1995eae6dc9513a",
+    "order_items_clean.csv": "a9c972566352bf85d4e438ded7caa9b042e1dff2690280e2566fd7ba82f91c7b",
+    "pos_mg_road.csv": "2aa01910165a835d7edb43d81cffabd6d0e1a41a45d57abb86504deb5bd6fc56"
+  },
+  "cases_sha256": "eb9b35fae259ace0b3d508aa99480479ffcc67dadc8913d1a7493ed8aabc4d69",
+  "protocol_sha256": "73d610858cd2c6a35568ef066e16bb8547c3cf790cb5351f05e753b2941c5635",
+  "enablement_rule": "Strictly fewer manual reviews, no additional wrong-worker assignments, and exact-code parity.",
+  "scope": "Offline routing only. Source-derived unclassified descriptions and separate hand-authored cases."
+}

@@ -1,0 +1,645 @@
+{
+  "preparation_seconds": 17.812865291984053,
+  "sources": {
+    "synthetic_clean_source_rows": {
+      "fit": {
+        "rows": 255760,
+        "by_table": {
+          "listings": 7200,
+          "order_exports": 6624,
+          "order_items": 132424,
+          "orders": 66240,
+          "settlements": 42912,
+          "brands": 106,
+          "outlets": 144,
+          "venues": 110
+        }
+      },
+      "calibration": {
+        "rows": 63789,
+        "by_table": {
+          "listings": 1800,
+          "order_exports": 1656,
+          "order_items": 32955,
+          "orders": 16560,
+          "settlements": 10728,
+          "brands": 28,
+          "outlets": 36,
+          "venues": 26
+        }
+      },
+      "validation": {
+        "rows": 106449,
+        "by_table": {
+          "brands": 48,
+          "venues": 42,
+          "outlets": 60,
+          "orders": 27600,
+          "order_items": 55059,
+          "order_export_rows": 2760,
+          "settlements": 17880,
+          "listings": 3000
+        }
+      }
+    },
+    "chicago_inspections": {
+      "fit": {
+        "input_rows": 156570,
+        "unique_rows_in_pairs": 88537,
+        "positive_pairs": 71298,
+        "cannot_link_pairs": 2514
+      },
+      "calibration": {
+        "input_rows": 28310,
+        "unique_rows_in_pairs": 15944,
+        "positive_pairs": 12866,
+        "cannot_link_pairs": 195
+      },
+      "validation": {
+        "input_rows": 32577,
+        "unique_rows_in_pairs": 18566,
+        "positive_pairs": 15001,
+        "cannot_link_pairs": 284
+      }
+    }
+  },
+  "workers": {
+    "W1": {
+      "fit": {
+        "cases": 5536,
+        "scored_choice_rows": 62168,
+        "design_rows": 62168,
+        "groups": 72
+      },
+      "calibration": {
+        "cases": 1385,
+        "scored_choice_rows": 15556,
+        "design_rows": 15556,
+        "groups": 18
+      },
+      "validation": {
+        "cases": 1830,
+        "scored_choice_rows": 19710,
+        "design_rows": 19710,
+        "groups": 30
+      },
+      "pilot_cases": [
+        1200,
+        1200,
+        1200
+      ],
+      "pilot_design_rows": [
+        13466,
+        13505,
+        12913
+      ],
+      "pilot": [
+        {
+          "family": "logistic_regression",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.5879838340042625,
+          "validation_seconds": 0.025804083998082206,
+          "peak_traced_bytes": 8442252,
+          "estimated_full_seconds": [
+            2.911280051994139,
+            5.676996101388571
+          ]
+        },
+        {
+          "family": "random_forest",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.7370409589784686,
+          "validation_seconds": 0.029624707996845245,
+          "peak_traced_bytes": 14456685,
+          "estimated_full_seconds": [
+            3.6285590013107463,
+            7.075690052555956
+          ]
+        },
+        {
+          "family": "gradient_boosting",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.6762327499745879,
+          "validation_seconds": 0.025504124991130084,
+          "peak_traced_bytes": 10290437,
+          "estimated_full_seconds": [
+            3.3164084748470732,
+            6.466996525951793
+          ]
+        }
+      ]
+    },
+    "W2": {
+      "fit": {
+        "cases": 15004,
+        "scored_choice_rows": 9839,
+        "design_rows": 9839,
+        "groups": 72
+      },
+      "calibration": {
+        "cases": 3546,
+        "scored_choice_rows": 2375,
+        "design_rows": 2375,
+        "groups": 18
+      },
+      "validation": {
+        "cases": 5732,
+        "scored_choice_rows": 3620,
+        "design_rows": 3620,
+        "groups": 30
+      },
+      "pilot_cases": [
+        1200,
+        1200,
+        1200
+      ],
+      "pilot_design_rows": [
+        784,
+        814,
+        753
+      ],
+      "pilot": [
+        {
+          "family": "logistic_regression",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.08545474999118596,
+          "validation_seconds": 0.004642000014428049,
+          "peak_traced_bytes": 431428,
+          "estimated_full_seconds": [
+            1.1833017463861868,
+            2.3074384054530643
+          ]
+        },
+        {
+          "family": "random_forest",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.219555624993518,
+          "validation_seconds": 0.007192332996055484,
+          "peak_traced_bytes": 808528,
+          "estimated_full_seconds": [
+            2.9271439709697673,
+            5.707930743391046
+          ]
+        },
+        {
+          "family": "mlp",
+          "variant": "relu",
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.2441175830026623,
+          "validation_seconds": 0.005009582993807271,
+          "peak_traced_bytes": 951655,
+          "estimated_full_seconds": [
+            3.1832589322918854,
+            6.207354917969177
+          ]
+        },
+        {
+          "family": "mlp",
+          "variant": "tanh",
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.23100762499962002,
+          "validation_seconds": 0.004848042008234188,
+          "peak_traced_bytes": 930014,
+          "estimated_full_seconds": [
+            3.0148741665253094,
+            5.879004624724353
+          ]
+        },
+        {
+          "family": "mlp",
+          "variant": "logistic",
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.5066344579972792,
+          "validation_seconds": 0.004713249974884093,
+          "peak_traced_bytes": 913227,
+          "estimated_full_seconds": [
+            6.470701324615153,
+            12.617867582999548
+          ]
+        }
+      ]
+    },
+    "W3": {
+      "fit": {
+        "cases": 10625,
+        "scored_choice_rows": 5716,
+        "design_rows": 5716,
+        "groups": 72
+      },
+      "calibration": {
+        "cases": 2717,
+        "scored_choice_rows": 1471,
+        "design_rows": 1471,
+        "groups": 18
+      },
+      "validation": {
+        "cases": 4438,
+        "scored_choice_rows": 2404,
+        "design_rows": 2404,
+        "groups": 30
+      },
+      "pilot_cases": [
+        1200,
+        1200,
+        1200
+      ],
+      "pilot_design_rows": [
+        659,
+        648,
+        642
+      ],
+      "pilot": [
+        {
+          "family": "knn_regression",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.00996058399323374,
+          "validation_seconds": 0.005590166983893141,
+          "peak_traced_bytes": 526440,
+          "estimated_full_seconds": [
+            0.18976710099509975,
+            2.139789641994518
+          ]
+        },
+        {
+          "family": "random_forest_regression",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.1299885830085259,
+          "validation_seconds": 0.0062014580180402845,
+          "peak_traced_bytes": 284209,
+          "estimated_full_seconds": [
+            1.2421635198230496,
+            2.4222188636549467
+          ]
+        },
+        {
+          "family": "hist_gradient_boosting",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.10565124999266118,
+          "validation_seconds": 0.004866915987804532,
+          "peak_traced_bytes": 848284,
+          "estimated_full_seconds": [
+            1.0063897173642953,
+            1.9624599488603758
+          ]
+        }
+      ]
+    },
+    "W4": {
+      "fit": {
+        "cases": 6809,
+        "scored_choice_rows": 27236,
+        "design_rows": 27236,
+        "groups": 72
+      },
+      "calibration": {
+        "cases": 1733,
+        "scored_choice_rows": 6932,
+        "design_rows": 6932,
+        "groups": 18
+      },
+      "validation": {
+        "cases": 2788,
+        "scored_choice_rows": 11152,
+        "design_rows": 11152,
+        "groups": 30
+      },
+      "pilot_cases": [
+        1200,
+        1200,
+        1200
+      ],
+      "pilot_design_rows": [
+        4800,
+        4800,
+        4800
+      ],
+      "pilot": [
+        {
+          "family": "logistic_regression",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.13749887500307523,
+          "validation_seconds": 0.010582499991869554,
+          "peak_traced_bytes": 1619863,
+          "estimated_full_seconds": [
+            0.9031249081521673,
+            1.7610935708967264
+          ]
+        },
+        {
+          "family": "linear_svm",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.14134970799204893,
+          "validation_seconds": 0.010607375006657094,
+          "peak_traced_bytes": 1594314,
+          "estimated_full_seconds": [
+            0.9252641410922174,
+            1.8042650751298241
+          ]
+        },
+        {
+          "family": "random_forest",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.28631579197826795,
+          "validation_seconds": 0.013879540987545624,
+          "peak_traced_bytes": 3594969,
+          "estimated_full_seconds": [
+            1.7858375241220104,
+            3.4823831720379204
+          ]
+        }
+      ]
+    },
+    "W5": {
+      "fit": {
+        "cases": 13374,
+        "scored_choice_rows": 13374,
+        "design_rows": 13374,
+        "groups": 72
+      },
+      "calibration": {
+        "cases": 3366,
+        "scored_choice_rows": 3366,
+        "design_rows": 3366,
+        "groups": 18
+      },
+      "validation": {
+        "cases": 5580,
+        "scored_choice_rows": 5580,
+        "design_rows": 5580,
+        "groups": 30
+      },
+      "pilot_cases": [
+        1200,
+        1200,
+        1200
+      ],
+      "pilot_design_rows": [
+        1200,
+        1200,
+        1200
+      ],
+      "pilot": [
+        {
+          "family": "logistic_regression",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.11229079199256375,
+          "validation_seconds": 0.006127582979388535,
+          "peak_traced_bytes": 399655,
+          "estimated_full_seconds": [
+            1.3939471810279065,
+            2.718197003004418
+          ]
+        },
+        {
+          "family": "random_forest",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.24439245800022036,
+          "validation_seconds": 0.009012958005769178,
+          "peak_traced_bytes": 902199,
+          "estimated_full_seconds": [
+            2.933305218046589,
+            5.7199451751908486
+          ]
+        },
+        {
+          "family": "gradient_boosting",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.13873483400675468,
+          "validation_seconds": 0.006373291020281613,
+          "peak_traced_bytes": 462684,
+          "estimated_full_seconds": [
+            1.6943787412268283,
+            3.3040385453923156
+          ]
+        }
+      ]
+    },
+    "W6": {
+      "fit": {
+        "cases": 81153,
+        "scored_choice_rows": 81153,
+        "design_rows": 81153,
+        "groups": 14698
+      },
+      "calibration": {
+        "cases": 14898,
+        "scored_choice_rows": 14898,
+        "design_rows": 14898,
+        "groups": 2635
+      },
+      "validation": {
+        "cases": 18339,
+        "scored_choice_rows": 18339,
+        "design_rows": 18339,
+        "groups": 3082
+      },
+      "pilot_cases": [
+        1200,
+        1200,
+        1200
+      ],
+      "pilot_design_rows": [
+        1200,
+        1200,
+        1200
+      ],
+      "pilot": [
+        {
+          "family": "logistic_regression",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.11500349998823367,
+          "validation_seconds": 0.0060990409983787686,
+          "peak_traced_bytes": 399592,
+          "estimated_full_seconds": [
+            8.24344216574289,
+            16.074712223198635
+          ]
+        },
+        {
+          "family": "random_forest",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.24393554200651124,
+          "validation_seconds": 0.008766209008172154,
+          "peak_traced_bytes": 902235,
+          "estimated_full_seconds": [
+            17.166598812882295,
+            35.576382590564116
+          ]
+        },
+        {
+          "family": "gradient_boosting",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.1400883329915814,
+          "validation_seconds": 0.006324916990706697,
+          "peak_traced_bytes": 462467,
+          "estimated_full_seconds": [
+            9.957126458940547,
+            20.635336345139454
+          ]
+        }
+      ]
+    },
+    "W7": {
+      "fit": {
+        "cases": 23792,
+        "scored_choice_rows": 22234,
+        "design_rows": 5000,
+        "groups": 72
+      },
+      "calibration": {
+        "cases": 5944,
+        "scored_choice_rows": 5571,
+        "design_rows": 5000,
+        "groups": 18
+      },
+      "validation": {
+        "cases": 9912,
+        "scored_choice_rows": 9307,
+        "design_rows": 5000,
+        "groups": 30
+      },
+      "pilot_cases": [
+        1200,
+        1200,
+        1200
+      ],
+      "pilot_design_rows": [
+        1012,
+        1009,
+        1017
+      ],
+      "pilot": [
+        {
+          "family": "isolation_forest",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.4376168329908978,
+          "validation_seconds": 0.010598666995065287,
+          "peak_traced_bytes": 878452,
+          "estimated_full_seconds": [
+            2.6053869929777767,
+            5.080504636306665
+          ]
+        },
+        {
+          "family": "local_outlier_factor",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.23348854199866764,
+          "validation_seconds": 0.00752129199099727,
+          "peak_traced_bytes": 1578780,
+          "estimated_full_seconds": [
+            1.4671759372615876,
+            9.423560861858023
+          ]
+        },
+        {
+          "family": "one_class_svm",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.23332150001078844,
+          "validation_seconds": 0.006608375028008595,
+          "peak_traced_bytes": 608789,
+          "estimated_full_seconds": [
+            1.428645052043527,
+            9.176079879726212
+          ]
+        }
+      ]
+    },
+    "W8": {
+      "fit": {
+        "cases": 7005,
+        "scored_choice_rows": 7709,
+        "design_rows": 7709,
+        "groups": 72
+      },
+      "calibration": {
+        "cases": 1761,
+        "scored_choice_rows": 1959,
+        "design_rows": 1959,
+        "groups": 18
+      },
+      "validation": {
+        "cases": 2760,
+        "scored_choice_rows": 2912,
+        "design_rows": 2912,
+        "groups": 30
+      },
+      "pilot_cases": [
+        1200,
+        1200,
+        1200
+      ],
+      "pilot_design_rows": [
+        1316,
+        1335,
+        1266
+      ],
+      "pilot": [
+        {
+          "family": "logistic_regression",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.11404458299512044,
+          "validation_seconds": 0.0061112499970477074,
+          "peak_traced_bytes": 431015,
+          "estimated_full_seconds": [
+            0.7383414496692275,
+            1.439765826854994
+          ]
+        },
+        {
+          "family": "random_forest",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.24875274999067187,
+          "validation_seconds": 0.008691458002431318,
+          "peak_traced_bytes": 983901,
+          "estimated_full_seconds": [
+            1.5571211816769643,
+            3.0363863042700805
+          ]
+        },
+        {
+          "family": "gradient_boosting",
+          "variant": null,
+          "status": "measured",
+          "fit_and_threshold_seconds": 0.14593574998434633,
+          "validation_seconds": 0.006326499977149069,
+          "peak_traced_bytes": 516708,
+          "estimated_full_seconds": [
+            0.927632178786854,
+            1.8088827486343655
+          ]
+        }
+      ]
+    }
+  },
+  "fit_design_rows_across_workers": 212195,
+  "estimated_total_seconds": [
+    100.61404124275614,
+    197.318146659132
+  ],
+  "pilot_candidates_measured": 26,
+  "estimate_scope": "CPU validation sweep with one setting per family and three W2 activations. Excludes download, annotation, final testing and additional tuning.",
+  "fit_design_target": 400000,
+  "fit_design_shortfall": 187805
+}

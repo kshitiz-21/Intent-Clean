@@ -1,0 +1,424 @@
+:root {--ink:#153e30;--muted:#52645b;--rule:#d9ddd1;--red:#c4432b}
+[data-testid=stHeader],#MainMenu,footer {display:none}
+[data-testid=stMainBlockContainer]{max-width:1110px;padding:0 40px 62px}
+[data-testid=stMainBlockContainer] > div {gap:1.25rem}
+.st-key-mast{min-height:82px;border-bottom:1px solid var(--rule);gap:24px!important;flex-wrap:nowrap!important}
+.brand,.local,.privacy,.example{display:flex;align-items:center}
+.brand{font: bold 29px Georgia,serif;letter-spacing:-1.1px;gap:10px;color:var(--ink);margin-right:30px}
+.st-key-mast button p{font-weight:550;font-size:15px;white-space:nowrap}
+.st-key-mast button{color:var(--muted);border-radius:0}
+.st-key-mast button:hover,.st-key-active button{color:#104b33}
+.st-key-active button{box-shadow:0 2px #15533d}
+.local{justify-content:flex-end;gap:9px;color:var(--muted);font-size:14px}
+.local:before{content:"";background:#328050;border-radius:50%;width:8px;height:8px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 16px}
+.intro img{width:46%;mix-blend-mode:multiply;filter:brightness(1.14)}
+h1{font:normal clamp(38px,4.85vw,56px)/1.1 Georgia,serif!important;letter-spacing:-.04em!important;padding:0!important;color:var(--ink)}
+.intro h1 span{color:var(--red)}
+.intro p{max-width:435px;font-size:18px;line-height:1.55;color:var(--muted);margin:16px 0 0}
+[data-testid=stFileUploaderDropzone]{flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#fffef9;border:1.5px dashed #8ba192;min-height:278px;border-radius:15px;gap:21px;padding:30px 12px;transition:border-color .2s}
+[data-testid=stFileUploaderDropzone]:hover{background:#f4f7ef;border-color:#15533d}
+[data-testid=stFileUploaderDropzoneInstructions]{flex-direction:column;align-items:center;margin:0;gap:12px;order:-1;flex:none}
+[data-testid=stFileUploaderDropzoneInstructions] svg{display:none}
+[data-testid=stFileUploaderDropzoneInstructions]:before{content:"";width:50px;height:50px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 48 48' fill='none' stroke='%2315533d' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 27h10l4 6h10l4-6h10v13H5z' fill='%23e3eee2'/%3E%3Cpath d='M5 27l6-11h4m28 11-6-11h-4m-9 9V5m-7 7 7-7 7 7'/%3E%3C/svg%3E")}
+[data-testid=stFileUploaderDropzoneInstructions] span{font-size:14px;font-weight:400;letter-spacing:0}
+[data-testid=stFileUploaderDropzoneInstructions] small{font-size:14px;color:var(--muted);margin-top:5px}
+[data-testid=stFileUploaderDropzone] button{background:#15533d;color:#fffef8;border:none;border-radius:8px;padding:11px 25px;font-weight:600;font-size:15px}
+[data-testid=stFileUploaderDropzone] button:hover{background:#0c3725;color:white}
+.st-key-example{padding:20px 26px;background:#f2f1e7;border-radius:12px;flex-wrap:nowrap!important}
+.example{gap:18px;color:var(--ink)}
+.example small{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.example svg{color:#a73c24;flex:none}
+.st-key-example button{color:#15533d;border:1px solid #97a89a;padding:9px 17px;background:transparent;white-space:nowrap}
+.st-key-example button:hover{background:#e2e9db}
+.privacy{justify-content:center;font-size:14px;color:var(--muted);gap:9px;margin-top:6px}
+.privacy svg{flex:none}
+h2,h3{letter-spacing:-.025em}
+.notice{padding:15px 20px;background:#f2f1e7;border-left:4px solid currentColor}
+.PARTIAL{color:#80510e}.VERIFIED{color:#165438}.REJECTED{color:#9f3424}
+button:focus-visible{outline:3px solid #be5129!important;outline-offset:3px}
+::selection{background:#d4e5ce;color:#143829}
+@media(max-width:850px){
+[data-testid=stMainBlockContainer]{padding-inline:24px}
+.brand{margin-right:0;font-size:25px}.st-key-mast{gap:12px!important}
+.intro p{font-size:16px}
+}
+@media(max-width:680px){
+[data-testid=stMainBlockContainer]{padding-inline:17px}
+.st-key-mast{flex-wrap:wrap!important;gap:6px 14px!important;padding:15px 0 10px}
+.st-key-mast>div:first-child{min-width:100%}
+.st-key-mast button p{font-size:14px}
+.local{display:none}
+.intro{flex-direction:column;text-align:center;margin:10px 0 0;gap:15px}
+.intro img{width:min(85%,330px)}
+.intro p{margin:8px auto 0;font-size:15px}
+[data-testid=stFileUploaderDropzone]{min-height:220px;padding:18px 5px;gap:13px}
+[data-testid=stFileUploaderDropzoneInstructions]{gap:8px}
+[data-testid=stFileUploaderDropzoneInstructions] span{font-size:18px}
+.st-key-example{padding:15px 12px}.example{gap:8px}.example svg{display:none}
+.example small,.privacy{font-size:12px}.st-key-example button{padding:8px}
+}
+
+.brand:before{content:"";flex:none;width:32px;height:36px;background:center/contain no-repeat url("app/static/brand.svg")}
+.example:before{content:"";flex:none;width:32px;height:36px;background:center/contain no-repeat url("app/static/example.svg")}
+.privacy:before{content:"";flex:none;width:17px;height:19px;background:center/contain no-repeat url("app/static/privacy.svg")}
+.intro h1{margin:0!important}
+[data-testid=stFileUploaderDropzoneInstructions] > div:before{content:"Drag and drop files here";display:block;color:var(--ink);font-weight:600;font-size:21px;margin-bottom:3px}
+[data-testid=stFileUploaderDropzoneInstructions] > div{text-align:center}
+[data-testid=stFileUploaderDropzone] button{min-width:148px}
+.st-key-active button{border:0!important}
+@media(max-width:760px){
+.brand{font-size:23px;gap:6px}.brand:before{width:25px;height:29px}
+.st-key-mast{gap:8px!important}
+}
+@media(max-width:680px){
+.st-key-mast{gap:4px 14px!important}
+.example:before{display:none}
+.intro h1{font-size:clamp(31px,9vw,38px)!important}
+}
+
+.st-key-dark label {margin:0;white-space:nowrap}
+@media(max-width:950px){
+  .st-key-mast{gap:12px!important}
+  .brand{margin-right:0}
+}
+@media(max-width:800px){
+  .local{display:none}
+}
+@media(max-width:680px){
+  .st-key-mast{gap:4px 10px!important}
+  .st-key-mast .st-key-dark{position:absolute;right:0;top:16px;width:auto}
+  .st-key-mast{position:relative}
+}
+
+/* Follow the browser-side toggle so pending form edits stay in place. */
+:root:has(.st-key-dark input:checked) {
+  --ink:#f3eedf;
+  --muted:#b6c7bd;
+  --rule:#395448;
+  --red:#ff896d;
+  --paper:#101e19;
+  --panel:#1c3028;
+  --accent:#a6dfbd;
+  color-scheme:dark;
+
+  .stApp, [data-testid=stMain] {background:var(--paper);color:var(--ink)}
+  .intro img {
+    content:url("app/static/cafe-dark.png");
+    filter:contrast(1.14);
+    mix-blend-mode:lighten;
+  }
+  .brand:before,.example:before,.privacy:before,
+  [data-testid=stFileUploaderDropzoneInstructions]:before {
+    filter:invert(1) hue-rotate(180deg)
+  }
+  .local:before{background:var(--accent)}
+  .st-key-mast button:hover,.st-key-active button {color:var(--accent)}
+  .st-key-active button {box-shadow:0 2px var(--accent)}
+  .st-key-dark label,.st-key-dark p {color:var(--ink)}
+  .st-key-dark [data-baseweb=checkbox] > div:first-child {background:#367858}
+  .st-key-example,.notice {background:var(--panel)}
+  .st-key-example button {color:var(--accent);border-color:#759886}
+  .st-key-example button:hover {background:#294637}
+  [data-testid=stFileUploaderDropzone] {background:#15271f;border-color:#719482}
+  [data-testid=stFileUploaderDropzone]:hover {background:var(--panel);border-color:var(--accent)}
+  [data-testid=stFileUploaderDropzoneInstructions] span {color:var(--muted)}
+  [data-testid=stFileUploaderDropzone] button,button[kind=primary],button[kind=primaryFormSubmit] {
+    background:var(--accent);color:#10281d
+  }
+  [data-testid=stFileUploaderDropzone] button:hover,button[kind=primary]:hover {background:#c1f1d4;color:#10281d}
+  .PARTIAL{color:#ffd088}
+  .VERIFIED{color:var(--accent)}
+  .REJECTED{color:#ff9e88}
+  h1,h2,h3,h4,[data-testid=stWidgetLabel],[data-testid=stFileUploaderFile],summary {color:var(--ink)}
+  [data-testid=stCaptionContainer] p, [role=tab] {color:var(--muted)}
+  [data-testid=stTextInputRootElement], .react-aria-ComboBox [role=group], [role=listbox], [role=option] {
+    background:var(--panel);color:var(--ink);border-color:var(--rule)
+  }
+  .react-aria-TextField :is(input,button),.react-aria-ComboBox :is(input,button),
+  [data-testid=stTextInputIcon],[role=option] {color:var(--ink)}
+  .react-aria-TextField input::placeholder {color:var(--muted)}
+  .stDownloadButton button[kind=primary] {background:var(--accent);color:var(--paper)}
+  [role=option]:is([data-focused],[aria-selected=true]) {background:#345440}
+  [role=tab][aria-selected=true] {color:var(--accent)}
+  [data-baseweb=tab-highlight]{background:var(--accent)}
+  [data-testid=stForm],details,[data-testid=stVerticalBlockBorderWrapper] {border-color:var(--rule)}
+  hr{border-color:var(--rule)}
+  code {color:var(--ink);background:var(--panel)}
+  button:focus-visible {outline-color:var(--red)!important}
+  [data-testid=stDialog] {background:rgba(4,14,9,.72)}
+  [data-testid=stDialog] > div:has(> [role=dialog]) {background:var(--paper);border:1px solid var(--rule)}
+  [role=dialog], [role=dialog] :is(button,p,strong) {color:var(--ink)}
+  [data-testid=stFileUploaderFile] :is(button,small,span) {color:var(--muted)}
+  [data-testid=stNumberInput] :is(input,button) {background:var(--panel);color:var(--ink)}
+  [data-testid=stPlotlyChart],[data-testid=stJson],[data-testid=stAlert] {
+    filter:invert(1) hue-rotate(180deg)
+  }
+}
+
+/* Saved runs and their reports share the same paper, rules and type scale. */
+:root {
+  --panel:#f2f1e7;
+  --accent:#15533d;
+  --paper:#fcfaf3;
+}
+.page-title {margin:18px 0 6px;color:var(--muted);font-size:15px}
+.page-title h1 {font-size:clamp(32px,4.3vw,48px)!important;margin:0 0 10px;overflow-wrap:anywhere}
+.page-title span {color:var(--red)}
+.run,.verdict-line,.scoreline,.observation {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+}
+.run,.scoreline {justify-content:space-between}
+.run>div {min-width:0;overflow-wrap:anywhere}
+.run small,.observation small,.run-stats {
+  display:block;
+  font-size:14px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.verdict {display:inline-flex;align-items:center;gap:7px;font-size:15px;white-space:nowrap}
+.verdict span {font:600 21px/1 Georgia,serif}
+.verdict-line,.notice {
+  padding:17px 20px;
+  border:0;
+  background:var(--panel);
+  border-radius:10px;
+  font-size:15px;
+}
+.verdict-line>b:last-child {margin-left:auto;white-space:nowrap;color:var(--accent);font-size:14px}
+.verdict-line>span {border-left:1px solid var(--rule);padding-left:16px}
+.st-key-ledger {border-top:1px solid var(--rule)}
+.st-key-ledger [data-testid=stHorizontalBlock] {
+  padding:16px 4px;
+  border-bottom:1px solid var(--rule);
+  gap:32px;
+}
+.st-key-ledger [data-testid=stHorizontalBlock]:hover {background:var(--panel)}
+.st-key-ledger .stButton button[kind=secondary],.stDownloadButton button[kind=secondary] {
+  background:transparent;
+  color:var(--accent);
+  border:1px solid var(--rule);
+  padding:8px 14px;
+}
+.st-key-ledger .stButton button:hover,.stDownloadButton button[kind=secondary]:hover {
+  border-color:var(--accent);
+  background:var(--panel);
+}
+.st-key-filters [data-testid=stTextInputRootElement],
+.st-key-filters .react-aria-ComboBox [role=group] {
+  background:var(--panel);
+  color:var(--ink);
+}
+.st-key-filters input {color:var(--ink)}
+.st-key-filters input::placeholder {color:var(--muted)}
+[role=tablist] {gap:clamp(15px,3vw,34px)}
+[role=tab] p {font-size:15px;font-weight:550}
+[role=tabpanel] {padding-top:12px}
+[role=tabpanel] h2,[role=tabpanel] h3 {
+  color:var(--ink);
+  font:normal 30px/1.2 Georgia,serif;
+  letter-spacing:-.025em;
+  padding:0;
+  margin:0 0 6px;
+}
+.scoreline>div {font-size:21px;color:var(--muted)}
+.scoreline span {margin:0 5px}
+.scoreline b {color:var(--accent)}
+.scores {
+  width:100%;
+  border-collapse:collapse;
+  font-size:15px;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+}
+.scores tr {border-bottom:1px solid var(--rule)}
+.scores th,.scores td {padding:11px 16px;text-align:right;font-weight:400;border:0}
+.scores th:first-child {text-align:left}
+.scores thead {background:var(--panel);color:var(--muted);font-size:14px}
+.scores tbody td:last-child {width:44%}
+.scores b {display:inline-block;min-width:74px}
+.scores meter {width:calc(100% - 100px);height:12px;vertical-align:middle;margin-right:18px}
+.scores meter::-webkit-meter-bar {background:var(--rule);border:0}
+.scores meter::-webkit-meter-optimum-value {background:var(--accent);border-radius:5px}
+.scores meter::-moz-meter-bar {background:var(--accent)}
+.observation {gap:6px 14px;flex-wrap:wrap;overflow-wrap:anywhere}
+.observation b {font-size:17px}
+.observation code {font-size:15px;background:var(--panel);color:var(--accent);padding:4px 8px}
+.observation small {width:100%;margin:0}
+[data-testid=stForm] [data-testid=stHorizontalBlock] {gap:30px}
+[data-testid=stForm] details {border:0;background:transparent}
+[data-testid=stForm] details summary {color:var(--accent);padding:4px 0;font-size:14px}
+[data-testid=stForm] hr {margin:2px 0;border-color:var(--rule)}
+[data-testid=stForm] [data-testid=stVerticalBlock] {gap:10px}
+[data-testid=stFormSubmitButton] button {padding:10px 20px}
+@media(max-width:760px){
+  .verdict-line {flex-wrap:wrap;gap:8px;padding:14px}
+  .verdict-line>span {order:3;width:100%;border:0;padding:0}
+  .st-key-ledger [data-testid=stHorizontalBlock] {gap:14px}
+  .scores th,.scores td {padding:10px 8px}
+}
+@media(max-width:600px){
+  .run {align-items:start;flex-direction:column;gap:6px}
+  .run small {font-size:13px}
+  .scoreline {flex-wrap:wrap;gap:6px}
+  .scoreline>div {font-size:17px}
+  [role=tabpanel] h2,[role=tabpanel] h3 {font-size:25px}
+  .scores meter {display:none}
+  .scores tbody td:last-child {width:auto}
+  .scores th,.scores td {font-size:14px;padding:10px 5px}
+  [data-testid=stForm] [data-testid=stHorizontalBlock] {gap:8px}
+  .page-title {margin-top:6px}
+}
+
+/* Evidence and downloads use the same ruled rows as run history. */
+.evidence-list,.st-key-export-list {border-top:1px solid var(--rule)}
+.evidence-list details,.st-key-export-list [data-testid=stHorizontalBlock] {
+  border:0;
+  border-bottom:1px solid var(--rule);
+  border-radius:0;
+}
+.evidence-list summary {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto 12px;
+  gap:18px;
+  align-items:center;
+  padding:14px 8px;
+  list-style:none;
+  cursor:pointer;
+  color:var(--ink);
+}
+.evidence-list summary::-webkit-details-marker {display:none}
+.evidence-list summary::after {
+  content:"";
+  width:7px;
+  height:7px;
+  border:solid var(--muted);
+  border-width:0 1.5px 1.5px 0;
+  transform:rotate(-45deg);
+}
+.evidence-list details[open] summary::after {transform:rotate(45deg)}
+.evidence-list summary:hover,.evidence-list details[open] summary {background:var(--panel)}
+.evidence-list summary:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+.evidence-list summary>b {font-size:14px;white-space:nowrap;text-align:right}
+.evidence-list small,.file-info small,.reconciliation small {
+  display:block;
+  margin-top:3px;
+  font-size:14px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.evidence-list pre {
+  max-height:320px;
+  overflow:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin:0 0 12px;
+  border:1px solid var(--rule);
+  padding:16px;
+  font:13px/1.55 ui-monospace,monospace;
+  color:var(--ink);
+  background:var(--paper);
+}
+.reconciliation {overflow-x:auto}
+.reconciliation .scores {min-width:610px}
+.reconciliation .scores tbody td:last-child {width:auto;font-weight:600}
+.reconciliation .scores th:first-child {overflow-wrap:anywhere;min-width:170px}
+.reconciliation .scores td {white-space:nowrap}
+.changes summary {grid-template-columns:minmax(140px,1fr) minmax(0,1.8fr) 90px 12px}
+.changes summary>div,.file-info {overflow-wrap:anywhere;color:var(--ink)}
+.change {font-size:14px}
+.change code {white-space:pre-wrap;color:var(--accent);background:var(--panel);padding:3px 6px}
+.st-key-archive {background:var(--panel);padding:18px 20px;border-radius:10px}
+.st-key-archive button {padding:10px 18px}
+.st-key-export-list [data-testid=stHorizontalBlock] {padding:14px 6px}
+.st-key-export-list button {min-width:115px}
+.st-key-export-list button p {font-size:14px;font-weight:600}
+@media(max-width:680px){
+  .evidence-list summary {gap:10px;padding:13px 2px}
+  .evidence-list small,.file-info small {font-size:13px}
+  .changes summary {grid-template-columns:minmax(0,1fr) auto 12px}
+  .changes .change {grid-row:2;grid-column:1/-1}
+  .st-key-archive {padding:15px}
+  .st-key-export-list button {min-width:96px}
+  .st-key-export-list .stDownloadButton button[kind=secondary] {padding:8px}
+}
+@media(max-width:600px){
+  .stTabs [role=tablist] {
+    flex-wrap:wrap;
+    height:auto;
+    gap:2px 16px;
+    overflow:visible;
+  }
+  .stTabs [role=tab] {height:42px}
+  .stTabs [role=tablist] {justify-content:center;column-gap:20px}
+  .stTabs .react-aria-SelectionIndicator {display:none}
+  .stTabs [role=tab][aria-selected=true] {box-shadow:inset 0 -2px var(--accent)}
+}
+
+/* Shared reading, keyboard and touch states. */
+.stApp [data-testid=stCaptionContainer] p {color:var(--muted);opacity:1}
+.stApp [data-testid=stCaptionContainer] {opacity:1}
+.stApp :is(input,textarea) {caret-color:var(--accent)}
+.stApp :is([role=tab],summary,[tabindex="0"]):focus-visible,
+.st-key-dark label:has(input:focus-visible),
+.react-aria-ComboBox [role=group]:has(input:focus-visible),
+[data-testid=stTextInputRootElement]:has(input:focus-visible) {
+  outline:2px solid var(--accent)!important;
+  outline-offset:-2px;
+}
+.st-key-dark label {min-height:38px}
+.st-key-mast .st-key-dark label {align-items:center}
+[role=dialog] h2 {font:normal 32px/1.15 Georgia,serif;letter-spacing:-.025em}
+[role=dialog] button[aria-label=Close] {height:40px;width:40px}
+[role=dialog] [data-testid=stMarkdownContainer] p {margin-bottom:12px}
+[role=dialog] [data-testid=stMarkdownContainer] p:has(>strong:only-child) {margin:18px 0 3px}
+[role=dialog] [data-testid=stMarkdownContainer] p:first-child {margin-top:0}
+[role=tabpanel] [data-testid=stHeading] {margin-top:8px}
+.scores.issues small {display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.scores.issues tbody td {width:22%;font-variant-numeric:tabular-nums}
+.scores.issues tbody td:last-child {font-weight:600;color:var(--accent)}
+.scores.issues th {overflow-wrap:anywhere}
+.scores.issues tbody th {font-weight:550}
+.scores.issues small {font-weight:400}
+.scores tbody tr:hover {background:var(--panel)}
+.st-key-filters [data-testid=stTextInputRootElement],
+.st-key-filters .react-aria-ComboBox [role=group],
+.st-key-ledger .stButton button,.stDownloadButton button,
+[data-testid=stFormSubmitButton] button {min-height:44px}
+.st-key-ledger .stButton button,.stDownloadButton button[kind=secondary] {border-color:var(--muted)}
+.st-key-example button:focus-visible,.st-key-mast button:focus-visible {outline-offset:2px}
+@media(max-width:680px){
+  .st-key-mast .st-key-dark {top:10px}
+  .st-key-filters {gap:10px!important}
+  .st-key-filters>div {min-width:135px}
+  .st-key-mast button,.st-key-example button {min-height:42px}
+  [data-testid=stForm] details summary {min-height:40px}
+  .st-key-export-list button {min-height:44px}
+}
+@media(max-width:390px){
+  .st-key-filters>div {min-width:100%}
+  .st-key-filters [data-testid=stSelectbox] {width:100%}
+  .st-key-example {gap:6px!important}
+  .st-key-example button p {font-size:14px}
+  .scoreline>div {font-size:16px}
+  .scores.issues th,.scores.issues td {font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stApp *, .stApp *::before,.stApp *::after {
+    transition-duration:0s!important;
+    animation-duration:0s!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+/* Keep revised quality comparisons readable on narrow report screens. */
+.scoreline h2 {margin-bottom:0}
+.scoreline > div {white-space:nowrap}
+@media(max-width:420px){
+  .scoreline {align-items:baseline}
+  .scores th:first-child {overflow-wrap:anywhere}
+}

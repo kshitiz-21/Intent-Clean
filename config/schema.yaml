@@ -60,9 +60,57 @@ tables:
     fields: [outlet_id, source, observed_at, rating, rating_scale, rating_count, cuisine, price_basis, price, online_order_available]
     foreign_keys:
       outlet_id: outlets.outlet_id
-    protected_fields: [outlet_id, source, observed_at]
+    protected_fields: [outlet_id, source, observed_at, price_basis, price]
   audit:
     grain: one change per patch per job
     key: [job_id, patch_id]
     fields: [job_id, patch_id, row_id, field, old_value, new_value, worker_id, model_version, confidence, evidence, status]
     protected_fields: [job_id, patch_id, row_id, field, old_value, new_value, worker_id, model_version, confidence, evidence, status]
+# Each signature is an alternative set of required headers, not a score.
+# Missing values in the selected keys quarantine rows after grain resolution.
+grain_signatures:
+  brands: [[brand_id, brand_name]]
+  venues: [[venue_id, address]]
+  outlets: [[outlet_id, brand_id, venue_id]]
+  orders: [[external_order_id, placed_at]]
+  order_items: [[order_key, line_id, item_name]]
+  settlements: [[settlement_id, payout]]
+  listings: [[outlet_id, source, observed_at]]
+  audit: [[job_id, patch_id, row_id, field]]
+required_values:
+  brands: [brand_id]
+  venues: [venue_id]
+  outlets: [outlet_id, brand_id, venue_id]
+  orders: [external_order_id]
+  order_items: [order_key, line_id]
+  settlements: [settlement_id]
+  listings: [outlet_id, source, observed_at]
+  audit: [job_id, patch_id, row_id, field]
+null_kinds: [unknown, not_applicable, not_yet_rated, redacted, conflict]
+# Lexical shadows preserve raw text, including headers that still need mapping.
+shadow_types:
+  orders:
+    placed_at: iso_temporal
+    gross_amount: decimal
+    discounts: decimal
+    tax: decimal
+    refund_amount: decimal
+    net_sales: decimal
+    delivery_minutes: decimal
+  order_items:
+    quantity: decimal
+    unit_price: decimal
+    line_total: decimal
+  settlements:
+    commission: decimal
+    fee: decimal
+    payout: decimal
+    settlement_date: iso_temporal
+  listings:
+    observed_at: iso_temporal
+    rating: decimal
+    rating_scale: decimal
+    rating_count: decimal
+    price: decimal
+  audit:
+    confidence: decimal

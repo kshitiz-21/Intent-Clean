@@ -1,4 +1,25 @@
 version: 1
-# Activate only aliases whose semantics or taxonomy have been confirmed.
-fields: {}
-categories: {}
+# Header aliases are scoped by table. These are recognition hints for grain
+# identification. Source semantics still require confirmation before repairs.
+headers:
+  orders:
+    external_order_id: [OrderNo, Order No, Order ID]
+    placed_at: [OrderDate, Order Date]
+    gross_amount: [Total_Sales]
+  order_items:
+    order_key: [Order ID]
+    line_id: [Line No]
+    item_name: [Item]
+  listings:
+    observed_at: [Snapshot Date]
+    source: [Listing Source]
+  settlements:
+    settlement_id: [Payout ID]
+    settlement_date: [Payout Date]
+values:
+  orders:
+    status:
+      delivered: [delivered, delivrd]
+      cancelled: [cancelled, canceled]
+      refunded: [refunded]
+      partially_refunded: [partially_refunded]

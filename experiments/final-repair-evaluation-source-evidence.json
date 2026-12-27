@@ -1,0 +1,305 @@
+{
+  "registry_sha256": "5cb4e641527b1732d5e7fcbd9d339f722f2b8f6b0f80c2a8178a8145930d6fa7",
+  "synthetic": [
+    {
+      "rate": 5,
+      "verdict": "PARTIAL",
+      "quality_score": 0.9997075118823298,
+      "gates_passed": true,
+      "hard_failures": [],
+      "remaining_issue_entries": 34,
+      "input_rows": 7788,
+      "parsed_rows": 7788,
+      "retained_repair_attempts": 474,
+      "true_repairs": 474,
+      "gold_repair_obligations": 619,
+      "repair_precision": 1.0,
+      "repair_recall": 0.7657512116316639,
+      "clean_cells": 69672,
+      "damaged_clean_cells": 0,
+      "damage_rate": 0.0,
+      "false_order_merges": 0,
+      "false_outlet_merges": 0,
+      "unadjudicated_changes": 0,
+      "per_code": {
+        "ANOMALY_AMOUNT_SPIKE": {
+          "gold": 31,
+          "attempts": 0,
+          "true": 0
+        },
+        "CONFLICT_ORDER_STATUS": {
+          "gold": 6,
+          "attempts": 6,
+          "true": 6
+        },
+        "DUPLICATE_EXPORT_ROW": {
+          "gold": 300,
+          "attempts": 300,
+          "true": 300
+        },
+        "FORMAT_AMBIGUOUS_DATE": {
+          "gold": 70,
+          "attempts": 70,
+          "true": 70
+        },
+        "FORMAT_CURRENCY_TEXT": {
+          "gold": 66,
+          "attempts": 66,
+          "true": 66
+        },
+        "MISSING_DELIVERY_MINUTES": {
+          "gold": 104,
+          "attempts": 0,
+          "true": 0
+        },
+        "OUTLET_NAME_ALIAS": {
+          "gold": 10,
+          "attempts": 0,
+          "true": 0
+        },
+        "SCHEMA_HEADER_ALIAS": {
+          "gold": 1,
+          "attempts": 1,
+          "true": 1
+        },
+        "SEMANTIC_STATUS_TYPO": {
+          "gold": 31,
+          "attempts": 31,
+          "true": 31
+        }
+      },
+      "anomaly_flags": 41,
+      "true_planted_flags": 31,
+      "known_genuine_spikes_flagged": 4,
+      "retained_estimates": 0,
+      "staged_substantive_actions": {
+        "map_schema": 1,
+        "typed_shadow": 136,
+        "replace": 37,
+        "soft_duplicate": 300
+      },
+      "order_parent_diagnostic": {
+        "affected_child_checks": 0,
+        "retained": {}
+      },
+      "rollbacks": 0,
+      "patch_accounting": {
+        "proposed": 1755,
+        "applied": 515,
+        "review": 858,
+        "rejected": 382,
+        "applied_on_retained_branch": 515
+      },
+      "manifest_sha256": "3a21e95efc78e1b0c3b2e460539c6b4952f2b3d3e2921351c953f02520ee69e7",
+      "gold_sha256": "ac7e8d4026e20c25ca0aebf90fa93cf9374095d831a4967bb443fc8f675337ba",
+      "evaluated_snapshot": "e8a67f9d2f036a62a2c825eaad3189b7b3cb643a5e7fc0e454d8cc32d7394dc9"
+    },
+    {
+      "rate": 10,
+      "verdict": "PARTIAL",
+      "quality_score": 0.9994069374525896,
+      "gates_passed": true,
+      "hard_failures": [],
+      "remaining_issue_entries": 62,
+      "input_rows": 7888,
+      "parsed_rows": 7888,
+      "retained_repair_attempts": 758,
+      "true_repairs": 758,
+      "gold_repair_obligations": 1059,
+      "repair_precision": 1.0,
+      "repair_recall": 0.7157695939565628,
+      "clean_cells": 69359,
+      "damaged_clean_cells": 0,
+      "damage_rate": 0.0,
+      "false_order_merges": 0,
+      "false_outlet_merges": 0,
+      "unadjudicated_changes": 0,
+      "per_code": {
+        "ANOMALY_AMOUNT_SPIKE": {
+          "gold": 66,
+          "attempts": 0,
+          "true": 0
+        },
+        "CONFLICT_ORDER_STATUS": {
+          "gold": 12,
+          "attempts": 12,
+          "true": 12
+        },
+        "DUPLICATE_EXPORT_ROW": {
+          "gold": 400,
+          "attempts": 400,
+          "true": 400
+        },
+        "FORMAT_AMBIGUOUS_DATE": {
+          "gold": 141,
+          "attempts": 141,
+          "true": 141
+        },
+        "FORMAT_CURRENCY_TEXT": {
+          "gold": 132,
+          "attempts": 132,
+          "true": 132
+        },
+        "MISSING_DELIVERY_MINUTES": {
+          "gold": 215,
+          "attempts": 0,
+          "true": 0
+        },
+        "OUTLET_NAME_ALIAS": {
+          "gold": 20,
+          "attempts": 0,
+          "true": 0
+        },
+        "SCHEMA_HEADER_ALIAS": {
+          "gold": 1,
+          "attempts": 1,
+          "true": 1
+        },
+        "SEMANTIC_STATUS_TYPO": {
+          "gold": 72,
+          "attempts": 72,
+          "true": 72
+        }
+      },
+      "anomaly_flags": 75,
+      "true_planted_flags": 66,
+      "known_genuine_spikes_flagged": 4,
+      "retained_estimates": 0,
+      "staged_substantive_actions": {
+        "map_schema": 1,
+        "typed_shadow": 273,
+        "replace": 84,
+        "soft_duplicate": 400
+      },
+      "order_parent_diagnostic": {
+        "affected_child_checks": 0,
+        "retained": {}
+      },
+      "rollbacks": 0,
+      "patch_accounting": {
+        "proposed": 2701,
+        "applied": 833,
+        "review": 1118,
+        "rejected": 750,
+        "applied_on_retained_branch": 833
+      },
+      "manifest_sha256": "20ccba6e72b8acb41f415ac382dce3d835c2cb2283b1e2a6075d6b3a04762f4f",
+      "gold_sha256": "b520f728ab3ca7997788d5ab8f88abba9eb237414dd4b2f8306c531472d943e9",
+      "evaluated_snapshot": "729b13a8a2627853085f414bad5dd622c9b43e64e11a66ec3701e760d7ad5804"
+    },
+    {
+      "rate": 20,
+      "verdict": "PARTIAL",
+      "quality_score": 0.9987594469311587,
+      "gates_passed": true,
+      "hard_failures": [],
+      "remaining_issue_entries": 119,
+      "input_rows": 8088,
+      "parsed_rows": 8088,
+      "retained_repair_attempts": 1377,
+      "true_repairs": 1377,
+      "gold_repair_obligations": 2026,
+      "repair_precision": 1.0,
+      "repair_recall": 0.6796643632773939,
+      "clean_cells": 68735,
+      "damaged_clean_cells": 0,
+      "damage_rate": 0.0,
+      "false_order_merges": 0,
+      "false_outlet_merges": 0,
+      "unadjudicated_changes": 0,
+      "per_code": {
+        "ANOMALY_AMOUNT_SPIKE": {
+          "gold": 142,
+          "attempts": 0,
+          "true": 0
+        },
+        "CONFLICT_ORDER_STATUS": {
+          "gold": 23,
+          "attempts": 23,
+          "true": 23
+        },
+        "DUPLICATE_EXPORT_ROW": {
+          "gold": 600,
+          "attempts": 600,
+          "true": 600
+        },
+        "FORMAT_AMBIGUOUS_DATE": {
+          "gold": 316,
+          "attempts": 316,
+          "true": 316
+        },
+        "FORMAT_CURRENCY_TEXT": {
+          "gold": 296,
+          "attempts": 296,
+          "true": 296
+        },
+        "MISSING_DELIVERY_MINUTES": {
+          "gold": 467,
+          "attempts": 0,
+          "true": 0
+        },
+        "OUTLET_NAME_ALIAS": {
+          "gold": 40,
+          "attempts": 0,
+          "true": 0
+        },
+        "SCHEMA_HEADER_ALIAS": {
+          "gold": 1,
+          "attempts": 1,
+          "true": 1
+        },
+        "SEMANTIC_STATUS_TYPO": {
+          "gold": 141,
+          "attempts": 141,
+          "true": 141
+        }
+      },
+      "anomaly_flags": 153,
+      "true_planted_flags": 142,
+      "known_genuine_spikes_flagged": 4,
+      "retained_estimates": 0,
+      "staged_substantive_actions": {
+        "map_schema": 1,
+        "typed_shadow": 612,
+        "replace": 164,
+        "soft_duplicate": 600
+      },
+      "order_parent_diagnostic": {
+        "affected_child_checks": 0,
+        "retained": {}
+      },
+      "rollbacks": 0,
+      "patch_accounting": {
+        "proposed": 4800,
+        "applied": 1530,
+        "review": 1764,
+        "rejected": 1506,
+        "applied_on_retained_branch": 1530
+      },
+      "manifest_sha256": "22907bd59728d4740ac63bd42023a9022c6530cee2a52d28fa91e15efb199486",
+      "gold_sha256": "88be4c2a07897bdf5417900cab9d761df8c837d5c429eb317db808b43ff159df",
+      "evaluated_snapshot": "664b258570133ca4b5b3927c5ad28cf0bccaf5524b3a30e22e4c709c836e2dd0"
+    }
+  ],
+  "mendeley": {
+    "review_rows": 50,
+    "adjudicated_labels": 0,
+    "input_rows": 53820,
+    "parsed_rows": 53820,
+    "quarantined_rows": 0,
+    "rows_by_outlet": {
+      "SHOP001": 26250,
+      "SHOP002": 10817,
+      "SHOP003": 16753
+    },
+    "repeated_outlet_receipt_observations": 0,
+    "product_reference_rows": 96,
+    "transactions_sha256": "36f2412969f8241e72b5f3eb395e5af13a7ba042de1e6ecdbe32bee23723ef90",
+    "products_sha256": "09e3d91530797fb0c2c5a214f5660a6e2235521b1cf332382343c75e7708d047",
+    "repair_precision": null,
+    "repair_recall": null,
+    "damage_rate": null,
+    "false_merges": null,
+    "evaluation": "Intake only; no independently adjudicated truth"
+  }
+}

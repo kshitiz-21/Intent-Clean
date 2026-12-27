@@ -31,3 +31,11 @@ id_ed25519*
 __pycache__/
 .pytest_cache/
 .DS_Store
+!/tests/fixtures/pos_mg_road.csv
+
+# Local restaurant benchmark archives and inputs.
+/data/external/
+/GS Dataset/
+/127242-V1.zip
+/IntentClean_1000/
+/restaurant-sales-analytics-main/

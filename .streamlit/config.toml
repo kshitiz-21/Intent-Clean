@@ -1,6 +1,17 @@
 [server]
 address = "127.0.0.1"
 headless = true
+enableStaticServing = true
+maxUploadSize = 25
+fileWatcherType = "none"
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#15533d"
+backgroundColor = "#fcfaf3"
+secondaryBackgroundColor = "#f2f1e9"
+textColor = "#193a30"
+baseRadius = "0.5rem"

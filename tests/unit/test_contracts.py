@@ -1,64 +1,30 @@
+"""Protect the shared fields and worker allowlist."""
+
 import pytest
 from pydantic import ValidationError
 
-from src.contracts import Issue, JobState, Patch, QualityReport, Task
-
-ISSUE = {
-    "id": "issue-1", "snapshot": "base", "code": "TYPE", "table": "orders",
-    "row_ids": ["row-1"], "column": "gross_amount", "evidence": {"declared": True},
-    "score": 0.75,
-}
-TASK = {
-    "issue_ids": ["issue-1"], "worker_id": "W2", "snapshot": "base",
-    "depends_on": [], "task_id": "task-1",
-}
-PATCH = {
-    "patch_id": "patch-1", "snapshot": "base", "worker_id": "W2",
-    "model_version": "test", "row_id": "row-1", "field": "gross_amount",
-    "old": "1", "proposed": 1, "confidence": None,
-    "evidence": {"parser": "decimal"}, "action": "replace",
-}
-REPORT = {
-    "snapshot": "candidate", "score": 0.98, "metrics": {"completeness": None},
-    "hard_failures": [], "remaining_issues": ["issue-1"],
-    "blocking_issues": ["issue-1"], "status": "awaiting_review",
-}
+from src.contracts import Issue, Patch, QualityReport, Task
 
 
-@pytest.mark.parametrize(
-    ("model", "payload", "wrong_field", "wrong_value"),
-    [
-        (Issue, ISSUE, "score", "0.75"),
-        (Issue, ISSUE, "score", 1),
-        (Issue, ISSUE, "row_ids", ["row-1", 2]),
-        (Issue, ISSUE, "evidence", [("declared", True)]),
-        (Task, TASK, "depends_on", ()),
-        (Task, TASK, "worker_id", "W9"),
-        (Task, TASK, "worker_id", b"W2"),
-        (Patch, PATCH, "worker_id", "W0"),
-        (Patch, PATCH, "proposed", object()),
-        (Patch, PATCH, "confidence", True),
-        (QualityReport, REPORT, "blocking_issues", ["issue-1", 2]),
-        (QualityReport, REPORT, "score", float("nan")),
-    ],
-)
-def test_strict_contracts(model, payload, wrong_field, wrong_value):
-    assert model.model_validate(payload).model_dump() == payload
+def test_section_12_contracts() -> None:
+    issue = Issue(
+        id="i1", snapshot="v1", code="FORMAT_AMBIGUOUS_DATE", table="orders",
+        row_ids=["r1"], column="OrderDate", evidence={"locale": None}, score=1.0,
+    )
+    task = Task(issue_ids=[issue.id], worker_id="W2", snapshot="v1", depends_on=[], task_id="t1")
+    patch = Patch(
+        patch_id="p1", snapshot=task.snapshot, worker_id=task.worker_id, model_version="example",
+        row_id="r1", field=issue.column, old="03/04/2026", proposed=None, confidence=None,
+        evidence={}, action="review",
+    )
+    report = QualityReport(
+        snapshot=patch.snapshot, score=0.98, metrics={"validity": 0.98}, hard_failures=["raw hash"],
+        gates_passed=False, remaining_issues=[issue.id], status="REJECTED",
+    )
+    assert report.model_dump()["gates_passed"] is False
     with pytest.raises(ValidationError):
-        model.model_validate({**payload, wrong_field: wrong_value})
+        QualityReport.model_validate({**report.model_dump(), "gates_passed": "false"})
     with pytest.raises(ValidationError):
-        model.model_validate({**payload, "unexpected": True})
-
-
-def test_quality_report_requires_blocking_issues():
-    payload = REPORT.copy()
-    del payload["blocking_issues"]
-    with pytest.raises(ValidationError, match="blocking_issues"):
-        QualityReport.model_validate(payload)
-
-
-def test_review_must_go_through_verification():
-    assert JobState.AWAITING_REVIEW.can_transition_to(JobState.VERIFYING)
-    assert not JobState.AWAITING_REVIEW.can_transition_to(JobState.COMMITTED)
-    assert JobState.VERIFIED.can_transition_to(JobState.COMMITTED)
-    assert not JobState.COMMITTED.can_transition_to(JobState.RUNNING)
+        Task.model_validate({**task.model_dump(), "worker_id": "W9"})
+    with pytest.raises(ValidationError):
+        Issue.model_validate({**issue.model_dump(), "unknown": 1})

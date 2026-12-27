@@ -1,0 +1,6088 @@
+{
+  "partition": "validation",
+  "seed": 20260408,
+  "macro_f1_support": "Mean over issue codes with verified positives in the scenario",
+  "uci_scope": "Controlled name variants and verified same-place controls only",
+  "rules_only": {
+    "FORMAT_INVALID_DATE": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)",
+    "FORMAT_INVALID_NUMBER": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)",
+    "LINK_FOREIGN_KEY": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)",
+    "OUTLET_FOREIGN_KEY": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)",
+    "SCHEMA_HEADER_ALIAS": "Insufficient labelled examples or groups (3 positive, 1347 negative, 2 positive groups)",
+    "SCHEMA_UNRESOLVED_GRAIN": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)",
+    "SEMANTIC_NEGATIVE_QUANTITY": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)",
+    "SEMANTIC_RATING_RANGE": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)"
+  },
+  "learned_thresholds": {
+    "ANOMALY_AMOUNT_SPIKE": 0.6799999999999999,
+    "CONFLICT_ORDER_STATUS": 0.9299999999999999,
+    "DUPLICATE_EXPORT_ROW": 0.95,
+    "FORMAT_AMBIGUOUS_DATE": 0.95,
+    "FORMAT_CURRENCY_TEXT": 0.95,
+    "MISSING_DELIVERY_MINUTES": 0.95,
+    "OUTLET_NAME_ALIAS": 0.8799999999999999,
+    "SEMANTIC_STATUS_TYPO": 0.95
+  },
+  "scenarios": [
+    {
+      "dataset": "synthetic",
+      "rate_percent": 5,
+      "modes": {
+        "rules": {
+          "macro_f1": 0.9934640522875817,
+          "macro_codes": 9,
+          "fixed_taxonomy_zero_fill_f1": 0.5588235294117647,
+          "family_macro_f1": 0.9926470588235294,
+          "false_positives": 4,
+          "positive_support": 624,
+          "input_rows": 7821,
+          "known_legitimate_spikes": 5,
+          "legitimate_spikes_flagged": 5,
+          "unscored_findings": {},
+          "profile_seconds": 0.4183160000247881,
+          "inference_seconds": 0.00214770800084807,
+          "runtime_seconds": 0.42046370802563615,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1,
+              "macro_exclusion": null
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 67,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 67,
+              "macro_exclusion": null
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 70,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 70,
+              "macro_exclusion": null
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 103,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 103,
+              "macro_exclusion": null
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 31,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 31,
+              "macro_exclusion": null
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 304,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 304,
+              "macro_exclusion": null
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 10,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 10,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": 0.8888888888888888,
+              "recall": 1.0,
+              "f1": 0.9411764705882353,
+              "true_positives": 32,
+              "false_positives": 4,
+              "false_negatives": 0,
+              "support": 32,
+              "macro_exclusion": null
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 6,
+              "macro_exclusion": null
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1
+            },
+            "W2": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 137,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 137
+            },
+            "W3": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 103,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 103
+            },
+            "W4": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 31,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 31
+            },
+            "W5": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 304,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 304
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 10,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 10
+            },
+            "W7": {
+              "precision": 0.8888888888888888,
+              "recall": 1.0,
+              "f1": 0.9411764705882353,
+              "true_positives": 32,
+              "false_positives": 4,
+              "false_negatives": 0,
+              "support": 32
+            },
+            "W8": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 6
+            }
+          }
+        },
+        "ml": {
+          "macro_f1": 0.8888888888888888,
+          "macro_codes": 9,
+          "fixed_taxonomy_zero_fill_f1": 0.5,
+          "family_macro_f1": 0.875,
+          "false_positives": 0,
+          "positive_support": 624,
+          "input_rows": 7821,
+          "known_legitimate_spikes": 5,
+          "legitimate_spikes_flagged": 5,
+          "unscored_findings": {},
+          "profile_seconds": 0.4183160000247881,
+          "inference_seconds": 0.022180583997396752,
+          "runtime_seconds": 0.44049658402218483,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "support": 1,
+              "macro_exclusion": null
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 67,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 67,
+              "macro_exclusion": null
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 70,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 70,
+              "macro_exclusion": null
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 103,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 103,
+              "macro_exclusion": null
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 31,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 31,
+              "macro_exclusion": null
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 304,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 304,
+              "macro_exclusion": null
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 10,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 10,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 32,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 32,
+              "macro_exclusion": null
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 6,
+              "macro_exclusion": null
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "support": 1
+            },
+            "W2": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 137,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 137
+            },
+            "W3": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 103,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 103
+            },
+            "W4": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 31,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 31
+            },
+            "W5": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 304,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 304
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 10,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 10
+            },
+            "W7": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 32,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 32
+            },
+            "W8": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 6
+            }
+          }
+        },
+        "hybrid": {
+          "macro_f1": 0.9934640522875817,
+          "macro_codes": 9,
+          "fixed_taxonomy_zero_fill_f1": 0.5588235294117647,
+          "family_macro_f1": 0.9926470588235294,
+          "false_positives": 4,
+          "positive_support": 624,
+          "input_rows": 7821,
+          "known_legitimate_spikes": 5,
+          "legitimate_spikes_flagged": 5,
+          "unscored_findings": {},
+          "profile_seconds": 0.4183160000247881,
+          "inference_seconds": 0.022627291007665917,
+          "runtime_seconds": 0.440943291032454,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1,
+              "macro_exclusion": null
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 67,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 67,
+              "macro_exclusion": null
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 70,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 70,
+              "macro_exclusion": null
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 103,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 103,
+              "macro_exclusion": null
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 31,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 31,
+              "macro_exclusion": null
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 304,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 304,
+              "macro_exclusion": null
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 10,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 10,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": 0.8888888888888888,
+              "recall": 1.0,
+              "f1": 0.9411764705882353,
+              "true_positives": 32,
+              "false_positives": 4,
+              "false_negatives": 0,
+              "support": 32,
+              "macro_exclusion": null
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 6,
+              "macro_exclusion": null
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1
+            },
+            "W2": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 137,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 137
+            },
+            "W3": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 103,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 103
+            },
+            "W4": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 31,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 31
+            },
+            "W5": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 304,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 304
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 10,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 10
+            },
+            "W7": {
+              "precision": 0.8888888888888888,
+              "recall": 1.0,
+              "f1": 0.9411764705882353,
+              "true_positives": 32,
+              "false_positives": 4,
+              "false_negatives": 0,
+              "support": 32
+            },
+            "W8": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 6,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 6
+            }
+          }
+        }
+      },
+      "ml_without_rule_signals": {
+        "macro_f1": 0.5534296910781812,
+        "macro_codes": 9,
+        "fixed_taxonomy_zero_fill_f1": 0.3113042012314769,
+        "family_macro_f1": 0.4976084024629538,
+        "false_positives": 432,
+        "positive_support": 624,
+        "input_rows": 7821,
+        "known_legitimate_spikes": 5,
+        "legitimate_spikes_flagged": 5,
+        "unscored_findings": {},
+        "profile_seconds": 0.4183160000247881,
+        "inference_seconds": 0.02338329199119471,
+        "runtime_seconds": 0.4416992920159828,
+        "per_code": {
+          "SCHEMA_HEADER_ALIAS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "support": 1,
+            "macro_exclusion": null
+          },
+          "FORMAT_CURRENCY_TEXT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 67,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 67,
+            "macro_exclusion": null
+          },
+          "FORMAT_AMBIGUOUS_DATE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 70,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 70,
+            "macro_exclusion": null
+          },
+          "MISSING_DELIVERY_MINUTES": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 103,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 103,
+            "macro_exclusion": null
+          },
+          "SEMANTIC_STATUS_TYPO": {
+            "precision": 0.1987179487179487,
+            "recall": 1.0,
+            "f1": 0.3315508021390374,
+            "true_positives": 31,
+            "false_positives": 125,
+            "false_negatives": 0,
+            "support": 31,
+            "macro_exclusion": null
+          },
+          "DUPLICATE_EXPORT_ROW": {
+            "precision": 0.9345794392523364,
+            "recall": 0.32894736842105265,
+            "f1": 0.48661800486618007,
+            "true_positives": 100,
+            "false_positives": 7,
+            "false_negatives": 204,
+            "support": 304,
+            "macro_exclusion": null
+          },
+          "OUTLET_NAME_ALIAS": {
+            "precision": 0.058823529411764705,
+            "recall": 0.6,
+            "f1": 0.10714285714285714,
+            "true_positives": 6,
+            "false_positives": 96,
+            "false_negatives": 4,
+            "support": 10,
+            "macro_exclusion": null
+          },
+          "ANOMALY_AMOUNT_SPIKE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 32,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 32,
+            "macro_exclusion": null
+          },
+          "CONFLICT_ORDER_STATUS": {
+            "precision": 0.02857142857142857,
+            "recall": 1.0,
+            "f1": 0.05555555555555555,
+            "true_positives": 6,
+            "false_positives": 204,
+            "false_negatives": 0,
+            "support": 6,
+            "macro_exclusion": null
+          },
+          "SCHEMA_UNRESOLVED_GRAIN": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "FORMAT_INVALID_DATE": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "FORMAT_INVALID_NUMBER": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "SEMANTIC_RATING_RANGE": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "SEMANTIC_NEGATIVE_QUANTITY": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "OUTLET_FOREIGN_KEY": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "LINK_FOREIGN_KEY": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          }
+        },
+        "per_family": {
+          "W1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "support": 1
+          },
+          "W2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 137,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 137
+          },
+          "W3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 103,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 103
+          },
+          "W4": {
+            "precision": 0.1987179487179487,
+            "recall": 1.0,
+            "f1": 0.3315508021390374,
+            "true_positives": 31,
+            "false_positives": 125,
+            "false_negatives": 0,
+            "support": 31
+          },
+          "W5": {
+            "precision": 0.9345794392523364,
+            "recall": 0.32894736842105265,
+            "f1": 0.48661800486618007,
+            "true_positives": 100,
+            "false_positives": 7,
+            "false_negatives": 204,
+            "support": 304
+          },
+          "W6": {
+            "precision": 0.058823529411764705,
+            "recall": 0.6,
+            "f1": 0.10714285714285714,
+            "true_positives": 6,
+            "false_positives": 96,
+            "false_negatives": 4,
+            "support": 10
+          },
+          "W7": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 32,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 32
+          },
+          "W8": {
+            "precision": 0.02857142857142857,
+            "recall": 1.0,
+            "f1": 0.05555555555555555,
+            "true_positives": 6,
+            "false_positives": 204,
+            "false_negatives": 0,
+            "support": 6
+          }
+        }
+      }
+    },
+    {
+      "dataset": "uci_controlled",
+      "rate_percent": 5,
+      "modes": {
+        "rules": {
+          "macro_f1": 0.0,
+          "macro_codes": 1,
+          "fixed_taxonomy_zero_fill_f1": 0.0,
+          "family_macro_f1": 0.0,
+          "false_positives": 0,
+          "positive_support": 1,
+          "input_rows": 49,
+          "known_legitimate_spikes": 0,
+          "legitimate_spikes_flagged": 0,
+          "unscored_findings": {},
+          "profile_seconds": 0.0023232499952428043,
+          "inference_seconds": 0.00035437499172985554,
+          "runtime_seconds": 0.00267762498697266,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "support": 1,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W2": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W3": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W4": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W5": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W6": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "support": 1
+            },
+            "W7": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W8": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            }
+          }
+        },
+        "ml": {
+          "macro_f1": 1.0,
+          "macro_codes": 1,
+          "fixed_taxonomy_zero_fill_f1": 0.0625,
+          "family_macro_f1": 1.0,
+          "false_positives": 0,
+          "positive_support": 1,
+          "input_rows": 49,
+          "known_legitimate_spikes": 0,
+          "legitimate_spikes_flagged": 0,
+          "unscored_findings": {},
+          "profile_seconds": 0.0023232499952428043,
+          "inference_seconds": 0.00032116600777953863,
+          "runtime_seconds": 0.002644416003022343,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W2": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W3": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W4": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W5": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1
+            },
+            "W7": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W8": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            }
+          }
+        },
+        "hybrid": {
+          "macro_f1": 1.0,
+          "macro_codes": 1,
+          "fixed_taxonomy_zero_fill_f1": 0.0625,
+          "family_macro_f1": 1.0,
+          "false_positives": 0,
+          "positive_support": 1,
+          "input_rows": 49,
+          "known_legitimate_spikes": 0,
+          "legitimate_spikes_flagged": 0,
+          "unscored_findings": {},
+          "profile_seconds": 0.0023232499952428043,
+          "inference_seconds": 0.0002826249983627349,
+          "runtime_seconds": 0.002605874993605539,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W2": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W3": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W4": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W5": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1
+            },
+            "W7": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W8": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            }
+          }
+        }
+      },
+      "ml_without_rule_signals": {
+        "macro_f1": 0.6666666666666666,
+        "macro_codes": 1,
+        "fixed_taxonomy_zero_fill_f1": 0.041666666666666664,
+        "family_macro_f1": 0.6666666666666666,
+        "false_positives": 1,
+        "positive_support": 1,
+        "input_rows": 49,
+        "known_legitimate_spikes": 0,
+        "legitimate_spikes_flagged": 0,
+        "unscored_findings": {},
+        "profile_seconds": 0.0023232499952428043,
+        "inference_seconds": 0.0002916670055128634,
+        "runtime_seconds": 0.0026149170007556677,
+        "per_code": {
+          "SCHEMA_HEADER_ALIAS": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "FORMAT_CURRENCY_TEXT": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "FORMAT_AMBIGUOUS_DATE": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "MISSING_DELIVERY_MINUTES": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "SEMANTIC_STATUS_TYPO": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "DUPLICATE_EXPORT_ROW": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "OUTLET_NAME_ALIAS": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "true_positives": 1,
+            "false_positives": 1,
+            "false_negatives": 0,
+            "support": 1,
+            "macro_exclusion": null
+          },
+          "ANOMALY_AMOUNT_SPIKE": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "CONFLICT_ORDER_STATUS": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "SCHEMA_UNRESOLVED_GRAIN": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "FORMAT_INVALID_DATE": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "FORMAT_INVALID_NUMBER": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "SEMANTIC_RATING_RANGE": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "SEMANTIC_NEGATIVE_QUANTITY": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "OUTLET_FOREIGN_KEY": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "LINK_FOREIGN_KEY": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          }
+        },
+        "per_family": {
+          "W1": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W2": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W3": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W4": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W5": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W6": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "true_positives": 1,
+            "false_positives": 1,
+            "false_negatives": 0,
+            "support": 1
+          },
+          "W7": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W8": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          }
+        }
+      }
+    },
+    {
+      "dataset": "synthetic",
+      "rate_percent": 10,
+      "modes": {
+        "rules": {
+          "macro_f1": 0.9800718340864327,
+          "macro_codes": 9,
+          "fixed_taxonomy_zero_fill_f1": 0.5512904066736184,
+          "family_macro_f1": 0.9775808133472367,
+          "false_positives": 5,
+          "positive_support": 1079,
+          "input_rows": 7921,
+          "known_legitimate_spikes": 4,
+          "legitimate_spikes_flagged": 4,
+          "unscored_findings": {},
+          "profile_seconds": 0.42212733399355784,
+          "inference_seconds": 0.002372916991589591,
+          "runtime_seconds": 0.42450025098514743,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1,
+              "macro_exclusion": null
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 154,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 154,
+              "macro_exclusion": null
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 141,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 141,
+              "macro_exclusion": null
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 211,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 211,
+              "macro_exclusion": null
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 67,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 67,
+              "macro_exclusion": null
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 407,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 407,
+              "macro_exclusion": null
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 20,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 20,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": 0.9295774647887324,
+              "recall": 1.0,
+              "f1": 0.9635036496350365,
+              "true_positives": 66,
+              "false_positives": 5,
+              "false_negatives": 0,
+              "support": 66,
+              "macro_exclusion": null
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "true_positives": 9,
+              "false_positives": 0,
+              "false_negatives": 3,
+              "support": 12,
+              "macro_exclusion": null
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1
+            },
+            "W2": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 295,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 295
+            },
+            "W3": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 211,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 211
+            },
+            "W4": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 67,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 67
+            },
+            "W5": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 407,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 407
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 20,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 20
+            },
+            "W7": {
+              "precision": 0.9295774647887324,
+              "recall": 1.0,
+              "f1": 0.9635036496350365,
+              "true_positives": 66,
+              "false_positives": 5,
+              "false_negatives": 0,
+              "support": 66
+            },
+            "W8": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "true_positives": 9,
+              "false_positives": 0,
+              "false_negatives": 3,
+              "support": 12
+            }
+          }
+        },
+        "ml": {
+          "macro_f1": 0.8888888888888888,
+          "macro_codes": 9,
+          "fixed_taxonomy_zero_fill_f1": 0.5,
+          "family_macro_f1": 0.875,
+          "false_positives": 0,
+          "positive_support": 1079,
+          "input_rows": 7921,
+          "known_legitimate_spikes": 4,
+          "legitimate_spikes_flagged": 4,
+          "unscored_findings": {},
+          "profile_seconds": 0.42212733399355784,
+          "inference_seconds": 0.023384166997857392,
+          "runtime_seconds": 0.44551150099141523,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "support": 1,
+              "macro_exclusion": null
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 154,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 154,
+              "macro_exclusion": null
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 141,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 141,
+              "macro_exclusion": null
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 211,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 211,
+              "macro_exclusion": null
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 67,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 67,
+              "macro_exclusion": null
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 407,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 407,
+              "macro_exclusion": null
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 20,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 20,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 66,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 66,
+              "macro_exclusion": null
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 12,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 12,
+              "macro_exclusion": null
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "support": 1
+            },
+            "W2": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 295,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 295
+            },
+            "W3": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 211,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 211
+            },
+            "W4": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 67,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 67
+            },
+            "W5": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 407,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 407
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 20,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 20
+            },
+            "W7": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 66,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 66
+            },
+            "W8": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 12,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 12
+            }
+          }
+        },
+        "hybrid": {
+          "macro_f1": 0.9959448499594485,
+          "macro_codes": 9,
+          "fixed_taxonomy_zero_fill_f1": 0.5602189781021898,
+          "family_macro_f1": 0.9954379562043796,
+          "false_positives": 5,
+          "positive_support": 1079,
+          "input_rows": 7921,
+          "known_legitimate_spikes": 4,
+          "legitimate_spikes_flagged": 4,
+          "unscored_findings": {},
+          "profile_seconds": 0.42212733399355784,
+          "inference_seconds": 0.023226290999446064,
+          "runtime_seconds": 0.4453536249930039,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1,
+              "macro_exclusion": null
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 154,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 154,
+              "macro_exclusion": null
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 141,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 141,
+              "macro_exclusion": null
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 211,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 211,
+              "macro_exclusion": null
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 67,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 67,
+              "macro_exclusion": null
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 407,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 407,
+              "macro_exclusion": null
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 20,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 20,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": 0.9295774647887324,
+              "recall": 1.0,
+              "f1": 0.9635036496350365,
+              "true_positives": 66,
+              "false_positives": 5,
+              "false_negatives": 0,
+              "support": 66,
+              "macro_exclusion": null
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 12,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 12,
+              "macro_exclusion": null
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1
+            },
+            "W2": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 295,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 295
+            },
+            "W3": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 211,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 211
+            },
+            "W4": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 67,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 67
+            },
+            "W5": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 407,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 407
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 20,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 20
+            },
+            "W7": {
+              "precision": 0.9295774647887324,
+              "recall": 1.0,
+              "f1": 0.9635036496350365,
+              "true_positives": 66,
+              "false_positives": 5,
+              "false_negatives": 0,
+              "support": 66
+            },
+            "W8": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 12,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 12
+            }
+          }
+        }
+      },
+      "ml_without_rule_signals": {
+        "macro_f1": 0.6139010378244828,
+        "macro_codes": 9,
+        "fixed_taxonomy_zero_fill_f1": 0.34531933377627155,
+        "family_macro_f1": 0.5656386675525431,
+        "false_positives": 420,
+        "positive_support": 1079,
+        "input_rows": 7921,
+        "known_legitimate_spikes": 4,
+        "legitimate_spikes_flagged": 4,
+        "unscored_findings": {},
+        "profile_seconds": 0.42212733399355784,
+        "inference_seconds": 0.024540957994759083,
+        "runtime_seconds": 0.4466682919883169,
+        "per_code": {
+          "SCHEMA_HEADER_ALIAS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "support": 1,
+            "macro_exclusion": null
+          },
+          "FORMAT_CURRENCY_TEXT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 154,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 154,
+            "macro_exclusion": null
+          },
+          "FORMAT_AMBIGUOUS_DATE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 141,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 141,
+            "macro_exclusion": null
+          },
+          "MISSING_DELIVERY_MINUTES": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 211,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 211,
+            "macro_exclusion": null
+          },
+          "SEMANTIC_STATUS_TYPO": {
+            "precision": 0.3471502590673575,
+            "recall": 1.0,
+            "f1": 0.5153846153846153,
+            "true_positives": 67,
+            "false_positives": 126,
+            "false_negatives": 0,
+            "support": 67,
+            "macro_exclusion": null
+          },
+          "DUPLICATE_EXPORT_ROW": {
+            "precision": 0.9950248756218906,
+            "recall": 0.4914004914004914,
+            "f1": 0.6578947368421053,
+            "true_positives": 200,
+            "false_positives": 1,
+            "false_negatives": 207,
+            "support": 407,
+            "macro_exclusion": null
+          },
+          "OUTLET_NAME_ALIAS": {
+            "precision": 0.1485148514851485,
+            "recall": 0.75,
+            "f1": 0.24793388429752067,
+            "true_positives": 15,
+            "false_positives": 86,
+            "false_negatives": 5,
+            "support": 20,
+            "macro_exclusion": null
+          },
+          "ANOMALY_AMOUNT_SPIKE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 66,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 66,
+            "macro_exclusion": null
+          },
+          "CONFLICT_ORDER_STATUS": {
+            "precision": 0.0547945205479452,
+            "recall": 1.0,
+            "f1": 0.1038961038961039,
+            "true_positives": 12,
+            "false_positives": 207,
+            "false_negatives": 0,
+            "support": 12,
+            "macro_exclusion": null
+          },
+          "SCHEMA_UNRESOLVED_GRAIN": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "FORMAT_INVALID_DATE": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "FORMAT_INVALID_NUMBER": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "SEMANTIC_RATING_RANGE": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "SEMANTIC_NEGATIVE_QUANTITY": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "OUTLET_FOREIGN_KEY": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "LINK_FOREIGN_KEY": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          }
+        },
+        "per_family": {
+          "W1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "support": 1
+          },
+          "W2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 295,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 295
+          },
+          "W3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 211,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 211
+          },
+          "W4": {
+            "precision": 0.3471502590673575,
+            "recall": 1.0,
+            "f1": 0.5153846153846153,
+            "true_positives": 67,
+            "false_positives": 126,
+            "false_negatives": 0,
+            "support": 67
+          },
+          "W5": {
+            "precision": 0.9950248756218906,
+            "recall": 0.4914004914004914,
+            "f1": 0.6578947368421053,
+            "true_positives": 200,
+            "false_positives": 1,
+            "false_negatives": 207,
+            "support": 407
+          },
+          "W6": {
+            "precision": 0.1485148514851485,
+            "recall": 0.75,
+            "f1": 0.24793388429752067,
+            "true_positives": 15,
+            "false_positives": 86,
+            "false_negatives": 5,
+            "support": 20
+          },
+          "W7": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 66,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 66
+          },
+          "W8": {
+            "precision": 0.0547945205479452,
+            "recall": 1.0,
+            "f1": 0.1038961038961039,
+            "true_positives": 12,
+            "false_positives": 207,
+            "false_negatives": 0,
+            "support": 12
+          }
+        }
+      }
+    },
+    {
+      "dataset": "uci_controlled",
+      "rate_percent": 10,
+      "modes": {
+        "rules": {
+          "macro_f1": 1.0,
+          "macro_codes": 1,
+          "fixed_taxonomy_zero_fill_f1": 0.0625,
+          "family_macro_f1": 1.0,
+          "false_positives": 0,
+          "positive_support": 2,
+          "input_rows": 49,
+          "known_legitimate_spikes": 0,
+          "legitimate_spikes_flagged": 0,
+          "unscored_findings": {},
+          "profile_seconds": 0.0019477079913485795,
+          "inference_seconds": 0.00034087500534951687,
+          "runtime_seconds": 0.0022885829966980964,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 2,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W2": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W3": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W4": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W5": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 2
+            },
+            "W7": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W8": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            }
+          }
+        },
+        "ml": {
+          "macro_f1": 1.0,
+          "macro_codes": 1,
+          "fixed_taxonomy_zero_fill_f1": 0.0625,
+          "family_macro_f1": 1.0,
+          "false_positives": 0,
+          "positive_support": 2,
+          "input_rows": 49,
+          "known_legitimate_spikes": 0,
+          "legitimate_spikes_flagged": 0,
+          "unscored_findings": {},
+          "profile_seconds": 0.0019477079913485795,
+          "inference_seconds": 0.000297874998068437,
+          "runtime_seconds": 0.0022455829894170165,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 2,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W2": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W3": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W4": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W5": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 2
+            },
+            "W7": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W8": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            }
+          }
+        },
+        "hybrid": {
+          "macro_f1": 1.0,
+          "macro_codes": 1,
+          "fixed_taxonomy_zero_fill_f1": 0.0625,
+          "family_macro_f1": 1.0,
+          "false_positives": 0,
+          "positive_support": 2,
+          "input_rows": 49,
+          "known_legitimate_spikes": 0,
+          "legitimate_spikes_flagged": 0,
+          "unscored_findings": {},
+          "profile_seconds": 0.0019477079913485795,
+          "inference_seconds": 0.00027387498994357884,
+          "runtime_seconds": 0.0022215829812921584,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 2,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W2": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W3": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W4": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W5": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 2,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 2
+            },
+            "W7": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W8": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            }
+          }
+        }
+      },
+      "ml_without_rule_signals": {
+        "macro_f1": 0.5,
+        "macro_codes": 1,
+        "fixed_taxonomy_zero_fill_f1": 0.03125,
+        "family_macro_f1": 0.5,
+        "false_positives": 1,
+        "positive_support": 2,
+        "input_rows": 49,
+        "known_legitimate_spikes": 0,
+        "legitimate_spikes_flagged": 0,
+        "unscored_findings": {},
+        "profile_seconds": 0.0019477079913485795,
+        "inference_seconds": 0.0002793750027194619,
+        "runtime_seconds": 0.0022270829940680414,
+        "per_code": {
+          "SCHEMA_HEADER_ALIAS": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "FORMAT_CURRENCY_TEXT": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "FORMAT_AMBIGUOUS_DATE": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "MISSING_DELIVERY_MINUTES": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "SEMANTIC_STATUS_TYPO": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "DUPLICATE_EXPORT_ROW": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "OUTLET_NAME_ALIAS": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "true_positives": 1,
+            "false_positives": 1,
+            "false_negatives": 1,
+            "support": 2,
+            "macro_exclusion": null
+          },
+          "ANOMALY_AMOUNT_SPIKE": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "CONFLICT_ORDER_STATUS": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "SCHEMA_UNRESOLVED_GRAIN": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "FORMAT_INVALID_DATE": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "FORMAT_INVALID_NUMBER": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "SEMANTIC_RATING_RANGE": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "SEMANTIC_NEGATIVE_QUANTITY": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "OUTLET_FOREIGN_KEY": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "LINK_FOREIGN_KEY": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          }
+        },
+        "per_family": {
+          "W1": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W2": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W3": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W4": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W5": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W6": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "true_positives": 1,
+            "false_positives": 1,
+            "false_negatives": 1,
+            "support": 2
+          },
+          "W7": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W8": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          }
+        }
+      }
+    },
+    {
+      "dataset": "synthetic",
+      "rate_percent": 20,
+      "modes": {
+        "rules": {
+          "macro_f1": 0.9861991440489734,
+          "macro_codes": 9,
+          "fixed_taxonomy_zero_fill_f1": 0.5547370185275475,
+          "family_macro_f1": 0.9844740370550951,
+          "false_positives": 5,
+          "positive_support": 2046,
+          "input_rows": 8121,
+          "known_legitimate_spikes": 4,
+          "legitimate_spikes_flagged": 4,
+          "unscored_findings": {},
+          "profile_seconds": 0.493173916998785,
+          "inference_seconds": 0.002944292005850002,
+          "runtime_seconds": 0.496118209004635,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1,
+              "macro_exclusion": null
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 312,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 312,
+              "macro_exclusion": null
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 316,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 316,
+              "macro_exclusion": null
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 469,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 469,
+              "macro_exclusion": null
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 124,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 124,
+              "macro_exclusion": null
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 609,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 609,
+              "macro_exclusion": null
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 40,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 40,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": 0.9664429530201343,
+              "recall": 1.0,
+              "f1": 0.9829351535836177,
+              "true_positives": 144,
+              "false_positives": 5,
+              "false_negatives": 0,
+              "support": 144,
+              "macro_exclusion": null
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": 1.0,
+              "recall": 0.8064516129032258,
+              "f1": 0.8928571428571429,
+              "true_positives": 25,
+              "false_positives": 0,
+              "false_negatives": 6,
+              "support": 31,
+              "macro_exclusion": null
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1
+            },
+            "W2": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 628,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 628
+            },
+            "W3": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 469,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 469
+            },
+            "W4": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 124,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 124
+            },
+            "W5": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 609,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 609
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 40,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 40
+            },
+            "W7": {
+              "precision": 0.9664429530201343,
+              "recall": 1.0,
+              "f1": 0.9829351535836177,
+              "true_positives": 144,
+              "false_positives": 5,
+              "false_negatives": 0,
+              "support": 144
+            },
+            "W8": {
+              "precision": 1.0,
+              "recall": 0.8064516129032258,
+              "f1": 0.8928571428571429,
+              "true_positives": 25,
+              "false_positives": 0,
+              "false_negatives": 6,
+              "support": 31
+            }
+          }
+        },
+        "ml": {
+          "macro_f1": 0.8888888888888888,
+          "macro_codes": 9,
+          "fixed_taxonomy_zero_fill_f1": 0.5,
+          "family_macro_f1": 0.875,
+          "false_positives": 0,
+          "positive_support": 2046,
+          "input_rows": 8121,
+          "known_legitimate_spikes": 4,
+          "legitimate_spikes_flagged": 4,
+          "unscored_findings": {},
+          "profile_seconds": 0.493173916998785,
+          "inference_seconds": 0.024793290998786688,
+          "runtime_seconds": 0.5179672079975717,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "support": 1,
+              "macro_exclusion": null
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 312,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 312,
+              "macro_exclusion": null
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 316,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 316,
+              "macro_exclusion": null
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 469,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 469,
+              "macro_exclusion": null
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 124,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 124,
+              "macro_exclusion": null
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 609,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 609,
+              "macro_exclusion": null
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 40,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 40,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 144,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 144,
+              "macro_exclusion": null
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 31,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 31,
+              "macro_exclusion": null
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 1,
+              "support": 1
+            },
+            "W2": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 628,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 628
+            },
+            "W3": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 469,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 469
+            },
+            "W4": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 124,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 124
+            },
+            "W5": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 609,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 609
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 40,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 40
+            },
+            "W7": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 144,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 144
+            },
+            "W8": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 31,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 31
+            }
+          }
+        },
+        "hybrid": {
+          "macro_f1": 0.9981039059537353,
+          "macro_codes": 9,
+          "fixed_taxonomy_zero_fill_f1": 0.5614334470989761,
+          "family_macro_f1": 0.9978668941979523,
+          "false_positives": 5,
+          "positive_support": 2046,
+          "input_rows": 8121,
+          "known_legitimate_spikes": 4,
+          "legitimate_spikes_flagged": 4,
+          "unscored_findings": {},
+          "profile_seconds": 0.493173916998785,
+          "inference_seconds": 0.02593162498669699,
+          "runtime_seconds": 0.519105541985482,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1,
+              "macro_exclusion": null
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 312,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 312,
+              "macro_exclusion": null
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 316,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 316,
+              "macro_exclusion": null
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 469,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 469,
+              "macro_exclusion": null
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 124,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 124,
+              "macro_exclusion": null
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 609,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 609,
+              "macro_exclusion": null
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 40,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 40,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": 0.9664429530201343,
+              "recall": 1.0,
+              "f1": 0.9829351535836177,
+              "true_positives": 144,
+              "false_positives": 5,
+              "false_negatives": 0,
+              "support": 144,
+              "macro_exclusion": null
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 31,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 31,
+              "macro_exclusion": null
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "no verified positives"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 1,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 1
+            },
+            "W2": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 628,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 628
+            },
+            "W3": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 469,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 469
+            },
+            "W4": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 124,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 124
+            },
+            "W5": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 609,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 609
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 40,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 40
+            },
+            "W7": {
+              "precision": 0.9664429530201343,
+              "recall": 1.0,
+              "f1": 0.9829351535836177,
+              "true_positives": 144,
+              "false_positives": 5,
+              "false_negatives": 0,
+              "support": 144
+            },
+            "W8": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 31,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 31
+            }
+          }
+        }
+      },
+      "ml_without_rule_signals": {
+        "macro_f1": 0.6754274727168094,
+        "macro_codes": 9,
+        "fixed_taxonomy_zero_fill_f1": 0.3799279534032053,
+        "family_macro_f1": 0.6348559068064106,
+        "false_positives": 420,
+        "positive_support": 2046,
+        "input_rows": 8121,
+        "known_legitimate_spikes": 4,
+        "legitimate_spikes_flagged": 4,
+        "unscored_findings": {},
+        "profile_seconds": 0.493173916998785,
+        "inference_seconds": 0.025160916993627325,
+        "runtime_seconds": 0.5183348339924123,
+        "per_code": {
+          "SCHEMA_HEADER_ALIAS": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "support": 1,
+            "macro_exclusion": null
+          },
+          "FORMAT_CURRENCY_TEXT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 312,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 312,
+            "macro_exclusion": null
+          },
+          "FORMAT_AMBIGUOUS_DATE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 316,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 316,
+            "macro_exclusion": null
+          },
+          "MISSING_DELIVERY_MINUTES": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 469,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 469,
+            "macro_exclusion": null
+          },
+          "SEMANTIC_STATUS_TYPO": {
+            "precision": 0.4881889763779528,
+            "recall": 1.0,
+            "f1": 0.656084656084656,
+            "true_positives": 124,
+            "false_positives": 130,
+            "false_negatives": 0,
+            "support": 124,
+            "macro_exclusion": null
+          },
+          "DUPLICATE_EXPORT_ROW": {
+            "precision": 0.9950248756218906,
+            "recall": 0.6568144499178982,
+            "f1": 0.7912957467853611,
+            "true_positives": 400,
+            "false_positives": 2,
+            "false_negatives": 209,
+            "support": 609,
+            "macro_exclusion": null
+          },
+          "OUTLET_NAME_ALIAS": {
+            "precision": 0.27522935779816515,
+            "recall": 0.75,
+            "f1": 0.40268456375838924,
+            "true_positives": 30,
+            "false_positives": 79,
+            "false_negatives": 10,
+            "support": 40,
+            "macro_exclusion": null
+          },
+          "ANOMALY_AMOUNT_SPIKE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 144,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 144,
+            "macro_exclusion": null
+          },
+          "CONFLICT_ORDER_STATUS": {
+            "precision": 0.12916666666666668,
+            "recall": 1.0,
+            "f1": 0.22878228782287824,
+            "true_positives": 31,
+            "false_positives": 209,
+            "false_negatives": 0,
+            "support": 31,
+            "macro_exclusion": null
+          },
+          "SCHEMA_UNRESOLVED_GRAIN": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "FORMAT_INVALID_DATE": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "FORMAT_INVALID_NUMBER": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "SEMANTIC_RATING_RANGE": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "SEMANTIC_NEGATIVE_QUANTITY": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "OUTLET_FOREIGN_KEY": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          },
+          "LINK_FOREIGN_KEY": {
+            "precision": 0.0,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "no verified positives"
+          }
+        },
+        "per_family": {
+          "W1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "support": 1
+          },
+          "W2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 628,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 628
+          },
+          "W3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 469,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 469
+          },
+          "W4": {
+            "precision": 0.4881889763779528,
+            "recall": 1.0,
+            "f1": 0.656084656084656,
+            "true_positives": 124,
+            "false_positives": 130,
+            "false_negatives": 0,
+            "support": 124
+          },
+          "W5": {
+            "precision": 0.9950248756218906,
+            "recall": 0.6568144499178982,
+            "f1": 0.7912957467853611,
+            "true_positives": 400,
+            "false_positives": 2,
+            "false_negatives": 209,
+            "support": 609
+          },
+          "W6": {
+            "precision": 0.27522935779816515,
+            "recall": 0.75,
+            "f1": 0.40268456375838924,
+            "true_positives": 30,
+            "false_positives": 79,
+            "false_negatives": 10,
+            "support": 40
+          },
+          "W7": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "true_positives": 144,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 144
+          },
+          "W8": {
+            "precision": 0.12916666666666668,
+            "recall": 1.0,
+            "f1": 0.22878228782287824,
+            "true_positives": 31,
+            "false_positives": 209,
+            "false_negatives": 0,
+            "support": 31
+          }
+        }
+      }
+    },
+    {
+      "dataset": "uci_controlled",
+      "rate_percent": 20,
+      "modes": {
+        "rules": {
+          "macro_f1": 0.75,
+          "macro_codes": 1,
+          "fixed_taxonomy_zero_fill_f1": 0.046875,
+          "family_macro_f1": 0.75,
+          "false_positives": 0,
+          "positive_support": 5,
+          "input_rows": 49,
+          "known_legitimate_spikes": 0,
+          "legitimate_spikes_flagged": 0,
+          "unscored_findings": {},
+          "profile_seconds": 0.0019383750041015446,
+          "inference_seconds": 0.0003481250023469329,
+          "runtime_seconds": 0.0022865000064484775,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75,
+              "true_positives": 3,
+              "false_positives": 0,
+              "false_negatives": 2,
+              "support": 5,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W2": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W3": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W4": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W5": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75,
+              "true_positives": 3,
+              "false_positives": 0,
+              "false_negatives": 2,
+              "support": 5
+            },
+            "W7": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W8": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            }
+          }
+        },
+        "ml": {
+          "macro_f1": 1.0,
+          "macro_codes": 1,
+          "fixed_taxonomy_zero_fill_f1": 0.0625,
+          "family_macro_f1": 1.0,
+          "false_positives": 0,
+          "positive_support": 5,
+          "input_rows": 49,
+          "known_legitimate_spikes": 0,
+          "legitimate_spikes_flagged": 0,
+          "unscored_findings": {},
+          "profile_seconds": 0.0019383750041015446,
+          "inference_seconds": 0.000303333014016971,
+          "runtime_seconds": 0.0022417080181185156,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 5,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 5,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W2": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W3": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W4": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W5": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 5,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 5
+            },
+            "W7": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W8": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            }
+          }
+        },
+        "hybrid": {
+          "macro_f1": 1.0,
+          "macro_codes": 1,
+          "fixed_taxonomy_zero_fill_f1": 0.0625,
+          "family_macro_f1": 1.0,
+          "false_positives": 0,
+          "positive_support": 5,
+          "input_rows": 49,
+          "known_legitimate_spikes": 0,
+          "legitimate_spikes_flagged": 0,
+          "unscored_findings": {},
+          "profile_seconds": 0.0019383750041015446,
+          "inference_seconds": 0.0002808749850373715,
+          "runtime_seconds": 0.002219249989138916,
+          "per_code": {
+            "SCHEMA_HEADER_ALIAS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_CURRENCY_TEXT": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_AMBIGUOUS_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "MISSING_DELIVERY_MINUTES": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_STATUS_TYPO": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "DUPLICATE_EXPORT_ROW": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_NAME_ALIAS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 5,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 5,
+              "macro_exclusion": null
+            },
+            "ANOMALY_AMOUNT_SPIKE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "CONFLICT_ORDER_STATUS": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SCHEMA_UNRESOLVED_GRAIN": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_DATE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "FORMAT_INVALID_NUMBER": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_RATING_RANGE": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "SEMANTIC_NEGATIVE_QUANTITY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "OUTLET_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            },
+            "LINK_FOREIGN_KEY": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0,
+              "macro_exclusion": "outside verified scope"
+            }
+          },
+          "per_family": {
+            "W1": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W2": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W3": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W4": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W5": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W6": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "true_positives": 5,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 5
+            },
+            "W7": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            },
+            "W8": {
+              "precision": null,
+              "recall": null,
+              "f1": null,
+              "true_positives": 0,
+              "false_positives": 0,
+              "false_negatives": 0,
+              "support": 0
+            }
+          }
+        }
+      },
+      "ml_without_rule_signals": {
+        "macro_f1": 0.8,
+        "macro_codes": 1,
+        "fixed_taxonomy_zero_fill_f1": 0.05,
+        "family_macro_f1": 0.8,
+        "false_positives": 1,
+        "positive_support": 5,
+        "input_rows": 49,
+        "known_legitimate_spikes": 0,
+        "legitimate_spikes_flagged": 0,
+        "unscored_findings": {},
+        "profile_seconds": 0.0019383750041015446,
+        "inference_seconds": 0.00028945799567736685,
+        "runtime_seconds": 0.0022278329997789115,
+        "per_code": {
+          "SCHEMA_HEADER_ALIAS": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "FORMAT_CURRENCY_TEXT": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "FORMAT_AMBIGUOUS_DATE": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "MISSING_DELIVERY_MINUTES": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "SEMANTIC_STATUS_TYPO": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "DUPLICATE_EXPORT_ROW": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "OUTLET_NAME_ALIAS": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "true_positives": 4,
+            "false_positives": 1,
+            "false_negatives": 1,
+            "support": 5,
+            "macro_exclusion": null
+          },
+          "ANOMALY_AMOUNT_SPIKE": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "CONFLICT_ORDER_STATUS": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "SCHEMA_UNRESOLVED_GRAIN": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "FORMAT_INVALID_DATE": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "FORMAT_INVALID_NUMBER": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "SEMANTIC_RATING_RANGE": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "SEMANTIC_NEGATIVE_QUANTITY": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "OUTLET_FOREIGN_KEY": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          },
+          "LINK_FOREIGN_KEY": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0,
+            "macro_exclusion": "outside verified scope"
+          }
+        },
+        "per_family": {
+          "W1": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W2": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W3": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W4": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W5": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W6": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "true_positives": 4,
+            "false_positives": 1,
+            "false_negatives": 1,
+            "support": 5
+          },
+          "W7": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          },
+          "W8": {
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "support": 0
+          }
+        }
+      }
+    }
+  ]
+}

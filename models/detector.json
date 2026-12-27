@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "features": [
+    "rule_hit",
+    "length",
+    "digit_fraction",
+    "letter_fraction",
+    "space_fraction",
+    "punctuation_fraction",
+    "numeric",
+    "temporal",
+    "relative_frequency",
+    "column_missing",
+    "column_parse",
+    "column_unique",
+    "has_currency_metadata",
+    "spreadsheet",
+    "signal_1",
+    "signal_2",
+    "signal_3",
+    "signal_4",
+    "table_orders",
+    "table_order_items",
+    "table_settlements",
+    "table_outlets",
+    "table_listings",
+    "table_venues",
+    "table_brands",
+    "table_audit"
+  ],
+  "seed": 20260408,
+  "config_digest": "7f01f10d2fe19733400544c3a6579aa6c95c0a9e3f4d6276688fb6a06da2ceb5",
+  "models": {
+    "ANOMALY_AMOUNT_SPIKE": {
+      "intercept": -1.7031168375825065,
+      "weights": [
+        2.4141440934915965,
+        0.04243189251703179,
+        -1.087390588961409,
+        0.0,
+        0.0,
+        -0.6157262486211715,
+        -1.7031168375825065,
+        0.0,
+        0.0,
+        0.0,
+        0.14077236919779873,
+        -0.6946054445552046,
+        -1.7031168375825065,
+        0.0,
+        4.010192927146242,
+        3.892922408373503,
+        2.049180185138811,
+        2.3405805182706985,
+        -1.7031168375825065,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold": 0.6799999999999999
+    },
+    "CONFLICT_ORDER_STATUS": {
+      "intercept": 0.6174618065219649,
+      "weights": [
+        3.7586815809642853,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.6174618065219649,
+        0.024698472260878568,
+        0.0,
+        0.0,
+        0.6174618065219649,
+        -6.921310721669714,
+        -1.3531988154981747,
+        0.6174618065219649,
+        0.6174618065219649,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold": 0.9299999999999999
+    },
+    "DUPLICATE_EXPORT_ROW": {
+      "intercept": -2.0110910606288392,
+      "weights": [
+        7.851084976050246,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -2.0110910606288392,
+        -1.0092602302626084,
+        0.0,
+        0.0,
+        2.7686601699058535,
+        3.0713337455155374,
+        -1.0792795888404771,
+        -0.9503384412032718,
+        -2.0110910606288392,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold": 0.95
+    },
+    "FORMAT_AMBIGUOUS_DATE": {
+      "intercept": -0.23601422593368027,
+      "weights": [
+        7.402976353805728,
+        -0.0065231230553898295,
+        -0.009885818724539825,
+        -0.2745371898563603,
+        0.3084573480752376,
+        -0.2600485654280278,
+        0.0,
+        -7.638990579739385,
+        -0.06146845426795401,
+        0.0,
+        -0.6797087671604638,
+        0.3223181239863172,
+        0.5395466073972115,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5395466073972115,
+        0.0,
+        -0.6061322246696947,
+        0.0,
+        -0.16942860865989723,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold": 0.95
+    },
+    "FORMAT_CURRENCY_TEXT": {
+      "intercept": 0.07556887206170489,
+      "weights": [
+        8.37332607028912,
+        0.16366623804766445,
+        -2.350266790526808,
+        2.3408318591828485,
+        0.7802772863942813,
+        -0.6952734829845,
+        -8.297757198227345,
+        0.0,
+        -0.6303836042067276,
+        0.0,
+        -0.7581650101793374,
+        0.7360849145944808,
+        0.8594186060705695,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.8594186060705695,
+        -0.4642391638798948,
+        -0.3047446999809325,
+        0.0,
+        -0.014865870145182692,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold": 0.95
+    },
+    "MISSING_DELIVERY_MINUTES": {
+      "intercept": -0.012057443902593591,
+      "weights": [
+        3.922592809213218,
+        -0.03073945510246697,
+        -3.9346502531157723,
+        0.0,
+        0.0,
+        0.0,
+        -3.9346502531157723,
+        0.0,
+        0.5217939067065235,
+        0.18519086480301697,
+        -0.012057443902593591,
+        -0.12556239385285628,
+        -0.012057443902593591,
+        0.0,
+        3.922592809213218,
+        0.0,
+        0.0,
+        0.0,
+        -0.012057443902593591,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold": 0.95
+    },
+    "OUTLET_NAME_ALIAS": {
+      "intercept": 0.5489598953784205,
+      "weights": [
+        4.263900627838315,
+        -0.02819250716820931,
+        -0.03461251672357386,
+        0.19380882145872128,
+        0.2453319165438676,
+        0.144431674099513,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5489598953784205,
+        1.143660153318242,
+        0.0,
+        0.0,
+        -0.8516117663402919,
+        -6.3310497928602425,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5489598953784205,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold": 0.8799999999999999
+    },
+    "SEMANTIC_STATUS_TYPO": {
+      "intercept": -0.3973225606442444,
+      "weights": [
+        11.19096117639287,
+        -0.17260017972475955,
+        0.0,
+        -0.2707544398217885,
+        0.0,
+        -0.12656812082252217,
+        0.0,
+        0.0,
+        -3.3967458640777886,
+        0.0,
+        -0.3973225606442444,
+        -0.04683520448501316,
+        -0.3973225606442444,
+        0.0,
+        -2.884202822064831,
+        0.0,
+        0.0,
+        0.0,
+        -0.3973225606442444,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "threshold": 0.95
+    }
+  },
+  "rules_only": {
+    "FORMAT_INVALID_DATE": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)",
+    "FORMAT_INVALID_NUMBER": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)",
+    "LINK_FOREIGN_KEY": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)",
+    "OUTLET_FOREIGN_KEY": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)",
+    "SCHEMA_HEADER_ALIAS": "Insufficient labelled examples or groups (3 positive, 1347 negative, 2 positive groups)",
+    "SCHEMA_UNRESOLVED_GRAIN": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)",
+    "SEMANTIC_NEGATIVE_QUANTITY": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)",
+    "SEMANTIC_RATING_RANGE": "Insufficient labelled examples or groups (0 positive, 0 negative, 0 positive groups)"
+  },
+  "training": {
+    "feature_rows_by_dataset": {
+      "synthetic": 326507,
+      "uci": 264
+    },
+    "codes": {
+      "ANOMALY_AMOUNT_SPIKE": {
+        "positive_examples": 746,
+        "negative_examples": 19592,
+        "positive_groups": 6,
+        "grouped_cv_f1": 0.9732550554468362
+      },
+      "CONFLICT_ORDER_STATUS": {
+        "positive_examples": 139,
+        "negative_examples": 1870,
+        "positive_groups": 6,
+        "grouped_cv_f1": 1.0
+      },
+      "DUPLICATE_EXPORT_ROW": {
+        "positive_examples": 3970,
+        "negative_examples": 201,
+        "positive_groups": 6,
+        "grouped_cv_f1": 1.0
+      },
+      "FORMAT_AMBIGUOUS_DATE": {
+        "positive_examples": 1695,
+        "negative_examples": 33633,
+        "positive_groups": 6,
+        "grouped_cv_f1": 1.0
+      },
+      "FORMAT_CURRENCY_TEXT": {
+        "positive_examples": 1562,
+        "negative_examples": 216862,
+        "positive_groups": 6,
+        "grouped_cv_f1": 1.0
+      },
+      "FORMAT_INVALID_DATE": {
+        "positive_examples": 0,
+        "negative_examples": 0,
+        "positive_groups": 0
+      },
+      "FORMAT_INVALID_NUMBER": {
+        "positive_examples": 0,
+        "negative_examples": 0,
+        "positive_groups": 0
+      },
+      "LINK_FOREIGN_KEY": {
+        "positive_examples": 0,
+        "negative_examples": 0,
+        "positive_groups": 0
+      },
+      "MISSING_DELIVERY_MINUTES": {
+        "positive_examples": 2367,
+        "negative_examples": 18820,
+        "positive_groups": 6,
+        "grouped_cv_f1": 1.0
+      },
+      "OUTLET_FOREIGN_KEY": {
+        "positive_examples": 0,
+        "negative_examples": 0,
+        "positive_groups": 0
+      },
+      "OUTLET_NAME_ALIAS": {
+        "positive_examples": 241,
+        "negative_examples": 1823,
+        "positive_groups": 32,
+        "grouped_cv_f1": 1.0
+      },
+      "SCHEMA_HEADER_ALIAS": {
+        "positive_examples": 3,
+        "negative_examples": 1347,
+        "positive_groups": 2
+      },
+      "SCHEMA_UNRESOLVED_GRAIN": {
+        "positive_examples": 0,
+        "negative_examples": 0,
+        "positive_groups": 0
+      },
+      "SEMANTIC_NEGATIVE_QUANTITY": {
+        "positive_examples": 0,
+        "negative_examples": 0,
+        "positive_groups": 0
+      },
+      "SEMANTIC_RATING_RANGE": {
+        "positive_examples": 0,
+        "negative_examples": 0,
+        "positive_groups": 0
+      },
+      "SEMANTIC_STATUS_TYPO": {
+        "positive_examples": 779,
+        "negative_examples": 21121,
+        "positive_groups": 6,
+        "grouped_cv_f1": 1.0
+      }
+    }
+  }
+}

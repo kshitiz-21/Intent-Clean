@@ -1,45 +1,53 @@
 version: 1
-ingestion:
-  read_as_strings: true
-  preserve_raw_columns_and_leading_zeroes: true
-  evaluate_spreadsheet_formulas: false
-  require_grain_confirmation_when_ambiguous: true
-  preserve_unknown_columns: true
-  keep_listing_and_sales_facts_separate: true
-  null_reasons: [unknown, not_applicable, not_yet_rated, redacted, conflict]
-  default_currency_for_confirmed_indian_sources: INR
-  guess_exchange_rates: false
-verification:
-  minimum_quality: 0.95
-  quality_weights:
-    completeness: 0.20
-    validity: 0.20
-    consistency: 0.20
-    uniqueness: 0.15
-    preservation: 0.25
-  hard_gates:
-    - immutable_raw
-    - input_equals_parsed_plus_quarantined
-    - no_unapproved_protected_change
-    - no_cross_grain_or_known_distinct_outlet_merge
-    - accepted_joins_have_valid_foreign_keys
-    - recompute_amounts_when_semantics_are_known
-    - log_exclusions_and_estimates
-    - reconcile_totals_with_correction_and_duplicate_ledger
-  pending_review_is_blocking: true
-  reverify_after_review: true
-  max_iterations: 5
-  max_stagnant_rounds: 2
-  minimum_score_improvement: 0.001
-repair:
-  hard_delete_duplicates: false
-  preserve_order_status_versions: true
-  anomalies_are_flags: true
-  estimated_columns_are_separate: true
-  permitted_estimation_fields: [delivery_minutes]
-  unknown_or_unsupported_conflicts: review
-security:
-  local_only: true
-  trust_local_approved_model_artifacts_only: true
-  reject_macros_and_executables: true
-  escape_spreadsheet_formulas_on_export: true
+issue_codes:
+  SCHEMA_HEADER_ALIAS: W1
+  FORMAT_CURRENCY_TEXT: W2
+  FORMAT_AMBIGUOUS_DATE: W2
+  MISSING_DELIVERY_MINUTES: W3
+  SEMANTIC_STATUS_TYPO: W4
+  DUPLICATE_EXPORT_ROW: W5
+  OUTLET_NAME_ALIAS: W6
+  ANOMALY_AMOUNT_SPIKE: W7
+  CONFLICT_ORDER_STATUS: W8
+  SCHEMA_UNRESOLVED_GRAIN: W1
+  FORMAT_INVALID_DATE: W2
+  FORMAT_INVALID_NUMBER: W2
+  SEMANTIC_RATING_RANGE: W4
+  SEMANTIC_NEGATIVE_QUANTITY: W4
+  OUTLET_FOREIGN_KEY: W6
+  LINK_FOREIGN_KEY: W8
+checks:
+  HEADER_ALIAS: SCHEMA_HEADER_ALIAS
+  UNRESOLVED_GRAIN: SCHEMA_UNRESOLVED_GRAIN
+  CURRENCY_TEXT: FORMAT_CURRENCY_TEXT
+  AMBIGUOUS_DATE: FORMAT_AMBIGUOUS_DATE
+  INVALID_DATE: FORMAT_INVALID_DATE
+  INVALID_NUMBER: FORMAT_INVALID_NUMBER
+  DELIVERY_MISSING: MISSING_DELIVERY_MINUTES
+  STATUS_DICTIONARY: SEMANTIC_STATUS_TYPO
+  RATING_RANGE: SEMANTIC_RATING_RANGE
+  NEGATIVE_QUANTITY: SEMANTIC_NEGATIVE_QUANTITY
+  REPEATED_ORDER_KEY: DUPLICATE_EXPORT_ROW
+  OUTLET_NAME_REFERENCE: OUTLET_NAME_ALIAS
+  OUTLET_REFERENCE: OUTLET_FOREIGN_KEY
+  FOREIGN_KEY: LINK_FOREIGN_KEY
+  GROUP_AMOUNT_OUTLIER: ANOMALY_AMOUNT_SPIKE
+  STATUS_DISAGREEMENT: CONFLICT_ORDER_STATUS
+null_tokens:
+  unknown: ['', '?', 'null', 'none', 'nan', 'unknown', '—', '-']
+  not_applicable: ['n/a', 'not applicable']
+  redacted: ['redacted', '[redacted]']
+  conflict: ['conflict']
+  not_yet_rated: ['new', 'not yet rated']
+outliers:
+  min_group_size: 12
+  iqr_multiplier: 1.5
+  mad_z: 3.5
+blocking:
+  max_block_members: 32
+  outlet_name_similarity: 0.65
+learning:
+  min_positive: 18
+  min_negative: 18
+  min_positive_groups: 3
+  folds: 3

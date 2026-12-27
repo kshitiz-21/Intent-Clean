@@ -1,0 +1,58 @@
+{
+  "seed": 20260419,
+  "source": "hand-authored development descriptions",
+  "fit_cases": 45,
+  "calibration_cases": 18,
+  "threshold": 0.16945015862619034,
+  "calibration": {
+    "cases": 18,
+    "accuracy": 1.0,
+    "reviews": 2,
+    "review_rate": 0.1111111111111111,
+    "wrong_dispatches": 0,
+    "dispatch_precision": 1.0,
+    "dispatch_recall": 1.0
+  },
+  "validation": {
+    "rules_only": {
+      "ambiguous": {
+        "cases": 18,
+        "accuracy": 0.1111111111111111,
+        "reviews": 18,
+        "review_rate": 1.0,
+        "wrong_dispatches": 0,
+        "dispatch_precision": null,
+        "dispatch_recall": 0.0
+      },
+      "exact": {
+        "cases": 8,
+        "accuracy": 1.0,
+        "reviews": 0,
+        "review_rate": 0.0,
+        "wrong_dispatches": 0,
+        "dispatch_precision": 1.0,
+        "dispatch_recall": 1.0
+      }
+    },
+    "constrained_learned": {
+      "ambiguous": {
+        "cases": 18,
+        "accuracy": 1.0,
+        "reviews": 2,
+        "review_rate": 0.1111111111111111,
+        "wrong_dispatches": 0,
+        "dispatch_precision": 1.0,
+        "dispatch_recall": 1.0
+      },
+      "exact": {
+        "cases": 8,
+        "accuracy": 1.0,
+        "reviews": 0,
+        "review_rate": 0.0,
+        "wrong_dispatches": 0,
+        "dispatch_precision": 1.0,
+        "dispatch_recall": 1.0
+      }
+    }
+  }
+}

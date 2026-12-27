@@ -1,0 +1,29 @@
+# Budgets count distinct source records assigned to fitting groups before candidate construction.
+seed: 20260410
+minimum_fit_design_rows: 400000
+synthetic:
+  minimum_fit_rows: 250000
+  output: data/synthetic-scale
+  site_groups: 150
+  orders_per_outlet: 460
+  data_seed: 20260411
+  split_seed: 20260412
+  corruption_seed: 20260413
+  corruption_percent: 10
+  calibration_group_fraction: 0.20
+real:
+  minimum_fit_rows: 150000
+  source: data/raw/chicago-4ijn-s7e5/restaurant-inspections.csv
+  source_sha256: 4f95266444912a187b6f779e2d57bc6958a3455c70f509b87d4359286e613705
+  output: data/development/chicago-restaurants
+  fit_fraction: 0.72
+  calibration_fraction: 0.13
+  validation_fraction: 0.15
+  max_positive_pairs_per_identity: 6
+  # The City table provides inspection records and business identifiers, not POS labels.
+  permitted_worker_data: [W6]
+worker_controls:
+  train_scalar_controls: 6000
+  validation_scalar_controls: 2000
+  normal_amount_controls_per_group: 300
+  anomaly_fit_max_rows: 5000

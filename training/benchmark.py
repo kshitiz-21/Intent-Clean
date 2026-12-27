@@ -1,74 +1,153 @@
-"""Measure one supplied candidate on explicit training and evaluation splits."""
+"""Report Phase 2 validation metrics on synthetic and UCI data separately."""
 
-from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
-from math import isfinite
+import argparse
+from collections import Counter
+from dataclasses import replace
+from pathlib import Path
 from time import perf_counter
-from typing import Protocol
 
-from src.contracts import WORKER_ORDER, WorkerID
-from training.features import FeatureExtractor, FeatureMatrix, FeatureRecord
+from threadpoolctl import threadpool_limits
 
-class Candidate[Label](Protocol):
-    def fit(self, features: FeatureMatrix, labels: Sequence[Label]) -> object: ...
+from src.detect import Detector, Mode, findings, write_document
+from src.profile import FEATURES, Profiler, Settings
+from training.corrupt import RATES
+from training.detector import DEFAULT_MODEL, DEFAULT_SYNTHETIC, DEFAULT_UCI, fit
+from training.features import Event, Examples, synthetic_examples, uci_examples
 
-    def predict(self, features: FeatureMatrix) -> Sequence[Label]: ...
-
-
-@dataclass(frozen=True)
-class BenchmarkResult:
-    worker_id: WorkerID
-    candidate_name: str
-    feature_version: str
-    training_rows: int
-    evaluation_rows: int
-    fit_seconds: float
-    predict_seconds: float
-    metrics: Mapping[str, float]
+MODES: tuple[Mode, ...] = ("rules", "ml", "hybrid")
 
 
-def benchmark[Label](
-    *,
-    worker_id: WorkerID,
-    candidate_name: str,
-    extractor: FeatureExtractor,
-    candidate: Candidate[Label],
-    train_records: Sequence[FeatureRecord],
-    train_labels: Sequence[Label],
-    evaluation_records: Sequence[FeatureRecord],
-    evaluation_labels: Sequence[Label],
-    score: Callable[[Sequence[Label], Sequence[Label]], Mapping[str, float]],
-) -> BenchmarkResult:
-    """Fit only on training rows and score predictions against evaluation labels."""
-    if worker_id not in WORKER_ORDER:
-        raise ValueError(f"unknown worker ID: {worker_id}")
-    if not train_records or len(train_records) != len(train_labels):
-        raise ValueError("training records and labels must have equal, nonzero length")
-    if not evaluation_records or len(evaluation_records) != len(evaluation_labels):
-        raise ValueError("evaluation records and labels must have equal, nonzero length")
+def _rates(tp: int, fp: int, fn: int, *, applicable: bool) -> dict[str, int | float | None]:
+    return {
+        "precision": (tp / (tp + fp) if tp + fp else 0.0) if applicable else None,
+        "recall": tp / (tp + fn) if applicable and tp + fn else None,
+        "f1": 2 * tp / (2 * tp + fp + fn) if applicable and tp + fn else None,
+        "true_positives": tp, "false_positives": fp, "false_negatives": fn, "support": tp + fn,
+    }
 
-    started = perf_counter()
-    extractor.fit(train_records)
-    candidate.fit(extractor.transform(train_records), train_labels)
-    fit_seconds = perf_counter() - started
 
-    started = perf_counter()
-    predictions = candidate.predict(extractor.transform(evaluation_records))
-    predict_seconds = perf_counter() - started
-    if len(predictions) != len(evaluation_labels):
-        raise ValueError("expected one prediction per evaluation row")
+def score(batch: Examples, mode: Mode, detector: Detector, settings: Settings) -> dict[str, object]:
+    """Score verified events and report known legitimate flags separately."""
 
-    metrics = dict(score(evaluation_labels, predictions))
-    if not metrics or any(not isfinite(value) for value in metrics.values()):
-        raise ValueError("scorer must return at least one metric with finite values")
+    start = perf_counter()
+    with threadpool_limits(limits=1):
+        matched = findings(batch.candidates, detector, mode)
+        predicted = {(item.candidate.code, item.candidate.key) for item in matched}
+    inference_seconds = perf_counter() - start
+    by_code = settings.rules["issue_codes"]
+    unscored = Counter(code for code, _ in predicted if code not in batch.eligible_codes)
+    genuine_flags = len(predicted & batch.genuine_flags)
+    observed = {point for point in predicted - batch.genuine_flags if point[0] in batch.eligible_codes}
+    true = batch.positives - batch.genuine_flags
+    if any(code not in batch.eligible_codes or code not in by_code for code, _ in true):
+        raise ValueError("Validation truth contains an issue code outside its declared scope")
+    tp = Counter(code for code, _ in observed & true)
+    fp = Counter(code for code, _ in observed - true)
+    fn = Counter(code for code, _ in true - observed)
+    metrics = {
+        code: _rates(tp[code], fp[code], fn[code], applicable=code in batch.eligible_codes)
+        for code in by_code
+    }
+    for code, metric in metrics.items():
+        metric["macro_exclusion"] = (
+            None if metric["support"] else
+            "no verified positives" if code in batch.eligible_codes else "outside verified scope"
+        )
+    families = {}
+    for family in sorted(set(by_code.values())):
+        codes = [code for code, member in by_code.items() if member == family and code in batch.eligible_codes]
+        families[family] = _rates(sum(tp[code] for code in codes), sum(fp[code] for code in codes),
+                                  sum(fn[code] for code in codes), applicable=bool(codes))
+    supported = [record["f1"] for record in metrics.values() if record["support"]]
+    supported_families = [record["f1"] for record in families.values() if record["support"]]
+    return {
+        "macro_f1": sum(supported) / len(supported) if supported else None,
+        "macro_codes": len(supported),
+        "fixed_taxonomy_zero_fill_f1": sum(supported) / len(by_code),
+        "family_macro_f1": sum(supported_families) / len(supported_families) if supported_families else None,
+        "false_positives": sum(fp.values()),
+        "positive_support": len(true),
+        "input_rows": batch.input_rows,
+        "known_legitimate_spikes": len(batch.genuine_flags),
+        "legitimate_spikes_flagged": genuine_flags,
+        "unscored_findings": dict(unscored),
+        "profile_seconds": batch.profile_seconds,
+        "inference_seconds": inference_seconds,
+        "runtime_seconds": batch.profile_seconds + inference_seconds,
+        "per_code": metrics,
+        "per_family": families,
+    }
 
-    return BenchmarkResult(
-        worker_id=worker_id,
-        candidate_name=candidate_name,
-        feature_version=extractor.version,
-        training_rows=len(train_records),
-        evaluation_rows=len(evaluation_records),
-        fit_seconds=fit_seconds,
-        predict_seconds=predict_seconds,
-        metrics=metrics,
-    )
+
+AUDIT_MASK = frozenset({"rule_hit", "signal_1", "signal_2", "signal_3", "signal_4"})
+
+
+def mask_rule_features(batch: Examples) -> Examples:
+    """Remove direct rule indicators and check-specific decision signals."""
+    candidates = [replace(item, features=tuple(0.0 if name in AUDIT_MASK else value
+                                               for name, value in zip(FEATURES, item.features, strict=True)))
+                  for item in batch.candidates]
+    return replace(batch, candidates=candidates)
+
+
+def validate(synthetic: Path, uci: Path, detector: Detector, settings: Settings,
+             ablation: Detector | None = None) -> dict[str, object]:
+    """Evaluate both validation partitions without refitting or selecting thresholds."""
+
+    profiler = Profiler(settings)
+    scenarios = []
+    for rate in RATES:
+        for name, batch in (
+            ("synthetic", synthetic_examples(synthetic, "validation", rate, profiler)),
+            ("uci_controlled", uci_examples(uci, "validation", rate, detector.seed, profiler)),
+        ):
+            scenario = {"dataset": name, "rate_percent": rate,
+                        "modes": {mode: score(batch, mode, detector, settings) for mode in MODES}}
+            if ablation is not None:
+                scenario["ml_without_rule_signals"] = score(mask_rule_features(batch), "ml", ablation, settings)
+            scenarios.append(scenario)
+    return {
+        "partition": "validation",
+        "seed": detector.seed,
+        "macro_f1_support": "Mean over issue codes with verified positives in the scenario",
+        "uci_scope": "Controlled name variants and verified same-place controls only",
+        "rules_only": detector.rules_only,
+        "learned_thresholds": {code: model.threshold for code, model in detector.models.items()},
+        "scenarios": scenarios,
+    }
+
+
+def main() -> None:
+    """Run the frozen detector on the explicitly allowed validation partitions."""
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--synthetic", type=Path, default=DEFAULT_SYNTHETIC)
+    parser.add_argument("--uci", type=Path, default=DEFAULT_UCI)
+    parser.add_argument("--model", type=Path, default=DEFAULT_MODEL)
+    parser.add_argument("--output", type=Path, default=Path("experiments/phase2-validation.json"))
+    parser.add_argument("--audit", action="store_true", help="Refit a grouped training-only rule-feature ablation")
+    args = parser.parse_args()
+    settings = Settings.load()
+    if args.output.resolve() == args.model.resolve():
+        parser.error("The report output must be separate from the model artifact")
+    try:
+        detector = Detector.load(args.model, settings)
+        ablation = None
+        if args.audit:
+            profiler = Profiler(settings)
+            batches = []
+            for rate in RATES:
+                batches.append(mask_rule_features(synthetic_examples(args.synthetic, "train", rate, profiler)))
+                batches.append(mask_rule_features(uci_examples(args.uci, "train", rate, detector.seed, profiler)))
+            ablation = fit(batches, detector.seed, settings)
+        report = validate(args.synthetic, args.uci, detector, settings, ablation)
+        write_document(args.output, report)
+    except (OSError, ValueError, KeyError) as exc:
+        parser.error(str(exc))
+    for record in report["scenarios"]:
+        summary = " ".join(f"{mode}={result['macro_f1']:.3f}" for mode, result in record["modes"].items())
+        print(f"{record['dataset']} {record['rate_percent']}% {summary}")
+
+
+if __name__ == "__main__":
+    main()

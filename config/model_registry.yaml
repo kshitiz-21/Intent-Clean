@@ -1,0 +1,213 @@
+release: slm-dev-20260418-32e74b890d
+status: development_validated
+configuration_sha256: 7f01f10d2fe19733400544c3a6579aa6c95c0a9e3f4d6276688fb6a06da2ceb5
+benchmark: experiments/phase3-release-benchmark.json
+anomaly_validation: experiments/phase3-release-w7-validation.json
+workers:
+  W1:
+    feature_sha256: 226dfa92848d6033fa003f74d52974991758b74bb80d9adbafeee2aed9665eee
+    training_data_sha256: 8e171c3ca58148fd386adfa302d1052125528fd27ac038a2ddbe66798dd70bca
+    validation:
+      primary_metric: mapping_macro_f1
+      best_learned: 1.0
+      rules_baseline: 1.0
+      support: 5124
+      positive_support: 8
+      precision: 1.0
+      recall: 1.0
+    artifact_sha256: null
+    preprocessing_sha256: null
+    status: rules_only
+    algorithm: rules
+    threshold: 0.5
+    reason: The guarded rules baseline matched or exceeded the measured learned candidate.
+  W2:
+    feature_sha256: d2efebe29fc9644fd3c0f2511ddd4560ea218e535fc978cb30130c53fd542d19
+    training_data_sha256: 76664877f719b7fb4841c7b6b173bd3a3a5e08a4c1e27c31175d6bc3df3bd79a
+    validation:
+      primary_metric: exact_conversion_accuracy
+      best_learned: 1.0
+      rules_baseline: 1.0
+      support: 14416
+      positive_support: 6711
+      precision: 1.0
+      recall: 1.0
+    artifact_sha256: null
+    preprocessing_sha256: null
+    status: rules_only
+    algorithm: rules
+    threshold: 0.5
+    reason: The guarded rules baseline matched or exceeded the measured learned candidate.
+  W3:
+    feature_sha256: 78a10daff83e33e95d6a58f884399332345c72d314873773c42bfb91b9d9c428
+    training_data_sha256: 0aa1289d441f6bb985217ecac51bbaffe2578d26908678bddaa94fdd6ba02bde
+    validation:
+      primary_metric: normalized_mae
+      best_learned: 0.502046168635522
+      rules_baseline: 0.5026677935701981
+      support: 9272
+      positive_support: 7526
+      precision: 0.43611811841519516
+      recall: 0.39051288865267075
+    artifact_sha256: 8cd9d7c74e6ebea4ddb45692b8c741ba773871fb8e9c31767f123a98b0a7acbc
+    preprocessing_sha256: dcf8f63947c59b3fe3fcf1ca9a30a024adc4c8e22e18bd8811dbfadd48f02e81
+    status: review_only
+    algorithm: random_forest_regression
+    variant: null
+    threshold: 20.65714472245185
+    artifact: models/slm/w3-8cd9d7c74e6ebea4.joblib
+    reason: 'Estimate proposals need review: modest gain over the median and limited
+      accuracy within ten minutes.'
+  W4:
+    feature_sha256: 56b566dd49c099f33c36e729cbdd4dd4a112ee7067b74ae76e82bcfb1349d390
+    training_data_sha256: 68c4a460383b21c0fa37d05b1db2bd548d20c2b3187087fa4d3ff871c54d68ad
+    validation:
+      primary_metric: repair_f1
+      best_learned: 1.0
+      rules_baseline: 1.0
+      support: 4327
+      positive_support: 2386
+      precision: 1.0
+      recall: 1.0
+    artifact_sha256: null
+    preprocessing_sha256: null
+    status: rules_only
+    algorithm: rules
+    threshold: 0.5
+    reason: The guarded rules baseline matched or exceeded the measured learned candidate.
+  W5:
+    feature_sha256: 888365e3cf584ca46ec070c6ac43bdb747a073c17f61fdf2bbd077f136151714
+    training_data_sha256: 18054690ea51fb72b1f25fca40ed92105228b66a040288eb3ee1c47a82c483a1
+    validation:
+      primary_metric: repair_f1
+      best_learned: 0.935462125243924
+      rules_baseline: 0.935462125243924
+      support: 16379
+      positive_support: 15002
+      precision: 1.0
+      recall: 0.8787495000666578
+    artifact_sha256: 8653830691fae2e9fe487f2c9a2151c78bda0a510cad035263ee9805f1757b82
+    preprocessing_sha256: 025f2bbc11580b97ae8d792c4ce2c1a13c667a3d768a6395be341372cccc02d4
+    status: frozen
+    algorithm: logistic_regression
+    variant: null
+    threshold: 0.95
+    artifact: models/slm/w5-8653830691fae2e9.joblib
+    reason: Cleared the 0.95 development precision gate with identity guards.
+  W6:
+    algorithm: logistic_regression
+    artifact: models/slm/w6-ca5c1c71caf90663.joblib
+    artifact_sha256: ca5c1c71caf906636c70e900c3fd20055246cf2f3e75bc918ba519870fd9a0dc
+    feature_sha256: c8b5e0a6b4e7b7b6d35626f2f665ea055b05cc1025f02cfdcd25eab8e331e870
+    preprocessing_sha256: 9c4428752d45514d0fada910b04ca91c6f276cbbeeeec036448661b30acc2b03
+    reason: After test scoring, the prior artifact and threshold were restored for review-only runtime use because the Fodors–Zagat model recovered 31 of 8400 guarded synthetic validation positives.
+    status: review_only
+    threshold: 0.95
+    training_data_sha256: 6ef2858151413b39d9e43dd4ddf9dc0f615922ad4ca519ee5b83aa1a55dcfc59
+    validation:
+      best_learned: 1.0
+      positive_support: 23425
+      precision: 1.0
+      primary_metric: repair_f1
+      recall: 1.0
+      rules_baseline: 1.0
+      support: 23793
+    variant: null
+    fodors_zagat:
+      benchmark: experiments/w6-fodors-zagat.json
+      selection: synthetic_and_fodors_train
+      experimental_artifact: data/external/fodors_zagat/w6/synthetic_and_fodors_train.joblib
+      experimental_artifact_sha256: 47d088e959eb3be07f380cb6ca8745260e3e0242c72965eb1a1a6b7a4443467a
+      experimental_preprocessing_sha256: 64440038d6167eb4d92fed282db2374d0928150ebb734dd36f8b0e03e44f765a
+      experimental_training_data_sha256: da8bff6479cc100655708ce0dc1a357d6ef6d459a575b24ca9ff1b51ea0815df
+      runtime_decision: restored_prior_model_after_test
+      adapter_sha256: 7fa09957997a52e7914268146b0f54547d2497707bea4185fa37f7486e472952
+      protocol_sha256: 8d363ff601dae1ab376d233b8d4f7f2ab0b4cfd1dc09b1ec4e8a8e0f5c7299ff
+      split_manifest_sha256: beafeb84d3c400bc5731f01c142d5e4662b885966f212c5cdb1ca64dbbf98ed2
+      selection_sha256: 5e31d11007e193f34833d4305f31affac7e3baae7944c015317473a9c99b334a
+      validation:
+        blocked:
+          f1: 0.972972972972973
+          false_merges: 1
+          missed_matches: 0
+          negatives: 2
+          pairs: 20
+          positives: 18
+          precision: 0.9473684210526315
+          precision_wilson_95:
+          - 0.753612688331012
+          - 0.9906480059376995
+          predicted_matches: 19
+          recall: 1.0
+          true_matches: 18
+        precision_gate: false
+        supplied:
+          f1: 0.972972972972973
+          false_merges: 1
+          missed_matches: 0
+          negatives: 16
+          pairs: 34
+          positives: 18
+          precision: 0.9473684210526315
+          precision_wilson_95:
+          - 0.753612688331012
+          - 0.9906480059376995
+          predicted_matches: 19
+          recall: 1.0
+          true_matches: 18
+        synthetic_guarded:
+          f1: 0.00735381330802989
+          false_merges: 0
+          missed_matches: 8369
+          negatives: 84
+          pairs: 8484
+          positives: 8400
+          precision: 1.0
+          precision_wilson_95:
+          - 0.889744604539564
+          - 1.0
+          predicted_matches: 31
+          recall: 0.0036904761904761906
+          true_matches: 31
+        synthetic_qualified: true
+        threshold: 0.7057139909682949
+      scope: US restaurant listing review
+    version: slm-dev-20260418-32e74b890d-w6-review
+  W7:
+    feature_sha256: 9670836e6adccf82a6c555d49135d025578653b80fa2285679be7fa89b9f167c
+    training_data_sha256: d71218957be5b6dde229722a2e237f73faac2dc71d9996b3c19e84e144008559
+    validation:
+      primary_metric: pr_auc
+      best_learned: 0.9976098190766984
+      rules_baseline: 0.9640217814080124
+      support: 27754
+      positive_support: 2386
+      precision: null
+      recall: null
+      ledger_flag_f1: 1.0
+      ledger_genuine_flags: 0
+    artifact_sha256: null
+    preprocessing_sha256: null
+    status: review_only
+    algorithm: rules
+    threshold: 0.5
+    reason: Item-ledger-gated rules tied learned candidates on synthetic validation;
+      without a complete independently confirmed ledger no policy met both operating
+      targets.
+  W8:
+    feature_sha256: 9f318204a7dcf96abe07415dd70794397cef7b27b5118bfc827390c3961728e4
+    training_data_sha256: e0f4a9dae134dd24f8c0991c9351b81863673ce4891eafe35061935db33fa934
+    validation:
+      primary_metric: top1_accuracy
+      best_learned: 0.9295154185022027
+      rules_baseline: 0.9295154185022027
+      support: 7728
+      positive_support: 454
+      precision: 1.0
+      recall: 0.9295154185022027
+    artifact_sha256: null
+    preprocessing_sha256: null
+    status: rules_only
+    algorithm: rules
+    threshold: 0.5
+    reason: The guarded rules baseline matched or exceeded the measured learned candidate.
